@@ -1,0 +1,84 @@
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --pill: 999px;
+
+  /* Default: Light Editorial */
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f9;
+  --bg-elevated: #ffffff;
+  --border: #e6e4e8;
+  --text: #1f1f24;
+  --muted: #5a5862;
+  --accent: #ff385c;
+  --accent-strong: #d4115b;
+  --accent-soft: #fff2f4;
+  --success: #10b981;
+  --accent-gradient: linear-gradient(110deg, #fa5037, #ff385c 45%, #d4115b);
+  --shadow-card: 0 12px 32px -12px rgba(54, 27, 49, 0.16), 0 2px 8px rgba(54, 27, 49, 0.06);
+  --shadow-float: 0 24px 56px -16px rgba(53, 24, 52, 0.24);
+  --code-bg: #16161c;
+  --code-fg: #eef1f7;
+
+  /* Pastel Category Tokens */
+  --pastel-sky: #ceebfc;
+  --pastel-rose: #fcdada;
+  --pastel-amber: #fdeccd;
+  --pastel-mint: #e9f7de;
+  --pastel-lavender: #efe3f5;
+}
+
+html[data-theme="dark-contrast"] {
+  --bg: #131217;
+  --bg-subtle: #1b1921;
+  --bg-elevated: #221f2a;
+  --border: #332e3d;
+  --text: #f7f5fa;
+  --muted: #b5aebc;
+  --accent: #ff4769;
+  --accent-strong: #ff6b86;
+  --accent-soft: rgba(255, 71, 105, 0.14);
+  --success: #3bcc99;
+  --shadow-card: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 28px 60px -16px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="warm-coral"] {
+  --bg: #fff9f8;
+  --bg-subtle: #fff0ee;
+  --bg-elevated: #ffffff;
+  --border: #f3d8d5;
+  --text: #271b1d;
+  --muted: #6c5357;
+  --accent: #e11d48;
+  --accent-strong: #be123c;
+  --accent-soft: #ffe4e8;
+  --shadow-card: 0 14px 34px -12px rgba(136, 19, 55, 0.16);
+}
+
+html[data-theme="pastel-study"] {
+  --bg: #fafbff;
+  --bg-subtle: #f1f5fb;
+  --bg-elevated: #ffffff;
+  --border: #dde4f0;
+  --text: #1c2434;
+  --muted: #526077;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-gradient: linear-gradient(110deg, #4f46e5, #06b6d4 55%, #10b981);
+  --shadow-card: 0 14px 34px -12px rgba(30, 41, 59, 0.14);
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
