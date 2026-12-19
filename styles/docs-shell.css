@@ -31,7 +31,7 @@ body {
   height: 100vh;
   overflow-y: auto;
   background: var(--bg-subtle);
-  border-right: 1px solid var(--border);
+  border-right: var(--border-width) solid var(--border);
   padding: 20px 16px;
 }
 
@@ -45,7 +45,7 @@ body {
 .brand-mark {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--accent-gradient);
   box-shadow: var(--shadow-card);
   flex-shrink: 0;
@@ -67,7 +67,7 @@ body {
   width: 100%;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
   font: inherit;
@@ -95,12 +95,12 @@ body {
   width: 100%;
   text-align: left;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.855rem;
   cursor: pointer;
 }
 
@@ -111,7 +111,7 @@ body {
 .nav-item[aria-current="page"] {
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .main-column {
@@ -128,11 +128,11 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding: 12px 24px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: saturate(160%) blur(16px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
 }
 
 .toolbar-group,
@@ -140,25 +140,25 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .toolbar-label {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
   margin-right: 4px;
 }
 
 .mode-pill {
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: var(--pill);
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -166,7 +166,6 @@ body {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-weight: 600;
 }
 
 .doc-content {
@@ -203,13 +202,13 @@ body {
 .pattern-summary {
   margin: 0;
   color: var(--muted);
-  max-width: 68ch;
+  max-width: 70ch;
 }
 
 .tab-bar {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
   margin-bottom: 18px;
 }
 
@@ -231,7 +230,7 @@ body {
 }
 
 .preview-frame {
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
   padding: 24px;
@@ -289,10 +288,11 @@ html[data-viewport="mobile"] .preview-frame {
 }
 
 .spec-card {
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   border-radius: var(--radius-md);
   padding: 16px 18px;
   background: var(--bg-elevated);
+  box-shadow: var(--shadow-card);
 }
 
 .spec-card h3 {
@@ -300,15 +300,10 @@ html[data-viewport="mobile"] .preview-frame {
   font-size: 0.92rem;
 }
 
-.spec-card p,
-.spec-card ul {
+.spec-card p {
   margin: 0;
   font-size: 0.86rem;
   color: var(--muted);
-}
-
-.spec-card ul {
-  padding-left: 18px;
 }
 
 .ref-list {
@@ -322,7 +317,7 @@ html[data-viewport="mobile"] .preview-frame {
   display: inline-block;
   padding: 4px 10px;
   border-radius: var(--pill);
-  border: 1px solid var(--border);
+  border: var(--border-width) solid var(--border);
   font-size: 0.78rem;
   color: var(--accent-strong);
   text-decoration: none;
@@ -340,7 +335,7 @@ html[data-viewport="mobile"] .preview-frame {
     position: static;
     height: auto;
     border-right: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: var(--border-width) solid var(--border);
   }
   .doc-content {
     padding: 20px 16px 48px;

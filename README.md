@@ -1,44 +1,47 @@
 # ui-craft-atlas
 
-A **zero-build**, interactive **UI Patterns, Visual Effects & Design-System Documentation** reference site built with pure HTML, modular CSS (design tokens, `@keyframes`, scroll-driven animations, 3D transforms, masks, glassmorphism), and lightweight vanilla ES modules.
+A **zero-build**, interactive **UI Engineering, Motion & Design-System Cookbook** built with pure HTML, modular CSS (design tokens, `linear()` springs, scroll-driven animations, masks, 3D transforms, glassmorphism, neo-brutalism, claymorphism), and lightweight vanilla ES modules.
 
-Designed so engineers and designers can preview patterns live across themes, motion settings, and viewport sizes—and copy clean, framework-agnostic code directly into React, Next.js, Vue, or plain HTML.
-
----
-
-## Features
-
-- **Zero Build Step:** No `node_modules`, no bundler, no compilation step. Deploy straight to **GitHub Pages** from `main` or preview locally with any static server.
-- **Live Mode Toolbar:**
-  - **Themes:** `Light Editorial`, `Dark Contrast`, `Warm Coral`, `Pastel Study`
-  - **Motion Toggle:** `Full Motion` vs. `Reduced Motion` (`prefers-reduced-motion` simulation)
-  - **Viewport Frame:** `Desktop` vs. `Mobile (390px)`
-- **Tabbed Code Viewer:** Inspect and copy `HTML`, `CSS`, and `JS` snippets with one click.
-- **Engineering & Accessibility Notes:** Every recipe documents exact terminology, fallback strategies, and `aria-*` / pointer-capability requirements.
+Designed as an evergreen frontend reference so engineers can browse standard UI terminology, test interactions live across 6 theme aesthetics and motion modes, and copy framework-agnostic code directly into any stack.
 
 ---
 
-## Pattern Categories
+## Live Mode Controls
 
-1. **Foundations & Themes:** Fluid `clamp()` typography, gradient-clipped headlines, pastel category tokens, dual-surface contrast bands, tinted multi-stop shadows.
-2. **Scroll & Motion:** Scroll-linked progress hairline, sticky scrollytelling track, soft-edge `mask-image` fades, SVG stroke-draw + pulse beacon + spark burst.
-3. **Surfaces & 3D:** Glassmorphism + specular framing, pointer-tracking 3D tilt (desktop-only via `hover: hover`), CSS-only 3D stacked-edge book/card shelf.
-4. **Interactive Widgets:** Multi-scene hero carousel, interactive AI follow-up chip card, dark radial-dial MCQ quiz, accessible disclosure FAQ accordion, portrait showreel + search/QR modal.
+- **6 Aesthetic Themes:** `Light`, `Dark`, `Neo-Brutal`, `Clay`, `Warm Coral`, `Cyber Neon`
+- **Motion Toggle:** `Motion: Full` vs. `Motion: Reduced` (`prefers-reduced-motion` testing)
+- **Viewport Frame:** `Desktop` vs. `Mobile (390px)`
+- **Code Tabs:** Copyable `HTML`, `CSS`, and `JS` snippets for every recipe
+
+---
+
+## Cookbook Categories
+
+1. **Encyclopedia:** Interactive **UI & Motion Terminology Glossary** (22+ industry terms with category filters and direct jump-links to live recipes).
+2. **Physics & Micro-Interactions:**
+   - Rubber-Band Overscroll & Elastic Pull Physics (exponential damping + `linear()` snap-back)
+   - Magnetic CTA Pill & `linear()` Spring vs. `cubic-bezier` Comparison
+   - Stacked Toast Deck (Sonner-style) & Optimistic UI Rollback
+3. **Layout & Navigation:**
+   - Bento Grid & Cursor Spotlight Illumination
+   - Command Palette (`Cmd/Ctrl + K`) & Keyboard Quick-Jump
+   - Infinite Marquee Ticker & CSS Scroll-Snap Carousel
+4. **Scroll & Modern Web APIs:**
+   - Scroll-Linked Progress Hairline, Sticky Track & View Transitions API
+   - Skeleton Shimmer & Blur-Up Perceived Performance States
+5. **Surfaces, Aesthetics & Controls:**
+   - Glassmorphism, Soft-Edge `mask-image` & Pointer 3D Tilt
+   - Aesthetic Modes Matrix (Neo-Brutalism vs. Claymorphism vs. Tinted Shadows)
+   - Fluid `clamp()` Typography, Segmented Control & Progressive Disclosure
 
 ---
 
 ## Preview Locally or Deploy Free
 
-### Local Preview
 ```bash
 python -m http.server 4173
 ```
-Then open `http://localhost:4173/`.
-
-### Free GitHub Pages Deploy
-1. Push to `main`.
-2. In GitHub: **Settings -> Pages -> Deploy from a branch -> `main` / `/ (root)`**.
-3. Live automatically at `https://<username>.github.io/ui-craft-atlas/`.
+Deployed directly from `main` on **GitHub Pages** with zero build step.
 
 ---
 

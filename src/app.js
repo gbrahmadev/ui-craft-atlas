@@ -21,6 +21,13 @@ function el(tag, className, text) {
   return node;
 }
 
+function navigateToPattern(id) {
+  state.activeId = id;
+  state.activeTab = "preview";
+  renderSidebar();
+  renderPattern();
+}
+
 function getFilteredPatterns() {
   const q = state.query.trim().toLowerCase();
   if (!q) return PATTERNS;
@@ -57,12 +64,7 @@ function renderSidebar() {
       if (item.id === state.activeId) {
         btn.setAttribute("aria-current", "page");
       }
-      btn.addEventListener("click", () => {
-        state.activeId = item.id;
-        state.activeTab = "preview";
-        renderSidebar();
-        renderPattern();
-      });
+      btn.addEventListener("click", () => navigateToPattern(item.id));
       group.appendChild(btn);
     }
     sidebarNav.appendChild(group);
@@ -103,7 +105,7 @@ function renderPattern() {
 
   if (state.activeTab === "preview") {
     const frame = el("section", "preview-frame");
-    pattern.renderDemo(frame);
+    pattern.renderDemo(frame, { navigateToPattern });
     docContent.appendChild(frame);
   } else {
     const langBar = el("div", "demo-row");
@@ -137,8 +139,7 @@ function renderPattern() {
     head.appendChild(copyBtn);
 
     const pre = el("pre");
-    const codeEl = el("code", "", pattern.code[state.codeLang]);
-    pre.appendChild(codeEl);
+    pre.appendChild(el("code", "", pattern.code[state.codeLang]));
     codePanel.append(head, pre);
 
     const wrap = el("div", "demo-stack");
@@ -171,8 +172,7 @@ function renderPattern() {
 
 themeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const chosen = btn.dataset.themeBtn;
-    document.documentElement.dataset.theme = chosen;
+    document.documentElement.dataset.theme = btn.dataset.themeBtn;
     themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   });
 });
