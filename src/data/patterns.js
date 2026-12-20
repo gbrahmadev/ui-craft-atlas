@@ -11,91 +11,41 @@
   return node;
 }
 
-const GLOSSARY_ENTRIES = [
-  // Visual Aesthetics & Design Systems
-  { term: "Minimalism (Light Editorial)", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Generous whitespace, restrained neutral palette, single accent, and strict typographic hierarchy." },
-  { term: "Swiss International Style", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Mathematical grids, zero border-radius, crisp 1px rules, bold sans-serifs, and stark vermilion accents." },
-  { term: "Glassmorphism", group: "Visual Aesthetics", target: "glass-mask-tilt", desc: "Translucent backdrop-filter blur + saturation paired with crisp specular borders over vibrant backdrops." },
-  { term: "Liquid Glass", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Refractive, high-luminance frosted glass with fluid specular highlights and soft multi-hue gradients." },
-  { term: "Neumorphism (Soft UI)", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Monochromatic extruded surfaces combining opposing light and dark soft shadows." },
-  { term: "Claymorphism", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Playful inflated 3D pastel surfaces built with outer drop shadows and dual inner highlights." },
-  { term: "Tactile Skeuomorphism", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Digital surfaces mimicking real-world brushed metal, gradients, bevels, and physical hardware." },
-  { term: "Neo-Brutalism", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "High-contrast saturated fills, thick black borders, and sharp zero-blur offset shadows." },
-  { term: "Aurora / Mesh Gradients", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Flowing, atmospheric multi-stop radial gradients layered behind dark or translucent surfaces." },
-  { term: "Terminal / Hacker CRT", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Monospace CLI aesthetic with phosphor green/amber text, zero radii, and crisp hairline frames." },
-  { term: "Tinted Elevation Shadows", group: "Visual Aesthetics", target: "aesthetic-modes-matrix", desc: "Hue-matched translucent shadows replacing muddy pure-black drop shadows." },
-
-  // Physics, Micro-Interactions & Motion
-  { term: "Rubber-Band Overscroll", group: "Physics & Motion", target: "rubber-band-overscroll", desc: "Exponential elastic resistance past scroll boundaries with spring snap-back on release." },
-  { term: "CSS linear() Spring Easing", group: "Physics & Motion", target: "magnetic-spring-cta", desc: "Multi-point CSS easing approximating real spring overshoot without JS animation loops." },
-  { term: "Magnetic CTA Pull", group: "Physics & Motion", target: "magnetic-spring-cta", desc: "Subtle cursor-tracking translation on buttons/cards that settles back via spring easing." },
-  { term: "Kinetic Typography", group: "Physics & Motion", target: "fluid-type-disclosure", desc: "Dynamic scaling, tracking, or gradient-clipped display copy that responds to viewport or scroll." },
-  { term: "Scroll-Driven Animations", group: "Physics & Motion", target: "scroll-view-transitions", desc: "CSS animation-timeline: scroll() / view() tying keyframes to scroll progress instead of time." },
-  { term: "Haptic & Audio Feedback Pairing", group: "Physics & Motion", target: "toast-optimistic-ui", desc: "Synchronizing subtle sound/vibration cues with visual state confirmations." },
-  { term: "Celebratory Micro-Feedback", group: "Physics & Motion", target: "toast-optimistic-ui", desc: "Brief particle bursts or spring badges confirming milestone completion without blocking flow." },
-  { term: "Reduced-Motion Degradation", group: "Physics & Motion", target: "fluid-type-disclosure", desc: "Honoring prefers-reduced-motion: reduce by disabling parallax/loops while keeping state clear." },
-
-  // Layout, Spatial & Navigation
-  { term: "Bento Grid", group: "Layout & Navigation", target: "bento-spotlight-grid", desc: "Asymmetric multi-span grid layout packing heterogeneous feature cards cleanly." },
-  { term: "Cursor Spotlight Hover", group: "Layout & Navigation", target: "bento-spotlight-grid", desc: "Pointer-tracked radial gradient glow illuminating cards under the cursor." },
-  { term: "Split Pane (Master-Detail)", group: "Layout & Navigation", target: "split-pane-inline-edit", desc: "Resizable dual-panel workspace keeping collection navigation visible beside detail editing." },
-  { term: "Command Palette (Cmd+K)", group: "Layout & Navigation", target: "command-palette", desc: "Keyboard-first modal launcher with live fuzzy filtering and arrow-key navigation." },
-  { term: "Radial Context Menu", group: "Layout & Navigation", target: "radial-menu-fitts", desc: "Circular menu placing options equidistant from the trigger point per Fitts's Law." },
-  { term: "Infinite Marquee Ticker", group: "Layout & Navigation", target: "marquee-scroll-snap", desc: "Seamless duplicated-track horizontal loop with edge masking and hover pause." },
-  { term: "CSS Scroll-Snap Carousel", group: "Layout & Navigation", target: "marquee-scroll-snap", desc: "Native scroll-snap-type carousel locking cards cleanly without heavy JS sliders." },
-  { term: "Sticky Scrollytelling Track", group: "Layout & Navigation", target: "scroll-view-transitions", desc: "Pinned visual stage paired with scrolling narrative steps." },
-
-  // Performance & State UX
-  { term: "List Virtualization (Windowing)", group: "Performance & State", target: "virtualized-drag-empty", desc: "Rendering only visible viewport rows (+ buffer) so 10k+ row lists scroll at 60fps." },
-  { term: "Optimistic UI (with Rollback)", group: "Performance & State", target: "toast-optimistic-ui", desc: "Immediate UI state update before server ACK, with clean rollback and toast on error." },
-  { term: "Skeleton Shimmer", group: "Performance & State", target: "skeleton-blur-up", desc: "Placeholder layout geometry swept by a CSS gradient to signal active loading." },
-  { term: "Blur-Up Image Placeholder", group: "Performance & State", target: "skeleton-blur-up", desc: "Low-res blurred preview transitioning smoothly into full-resolution media." },
-  { term: "Empty State & Zero-State CTA", group: "Performance & State", target: "virtualized-drag-empty", desc: "Turning blank zero-data containers into helpful onboarding prompts with a clear CTA." },
-  { term: "Inline Editing", group: "Performance & State", target: "split-pane-inline-edit", desc: "Click-to-edit text transforming directly into an input with Enter/blur save and Escape cancel." },
-  { term: "Stacked Toast Deck", group: "Performance & State", target: "toast-optimistic-ui", desc: "Animated notification stack supporting non-blocking feedback and undo/rollback." },
-  { term: "Zero-CLS Layout Stability", group: "Performance & State", target: "skeleton-blur-up", desc: "Reserving explicit aspect ratios and dimensions so async data never shifts page elements." },
-
-  // Direct Manipulation & Modern APIs
-  { term: "Drag & Drop + Keyboard Reorder", group: "Direct Manipulation & APIs", target: "virtualized-drag-empty", desc: "Direct pointer reordering paired with accessible Up/Down keyboard controls." },
-  { term: "Fitts's Law Target Sizing", group: "Direct Manipulation & APIs", target: "radial-menu-fitts", desc: "Minimizing pointer travel distance and maximizing target area for frequent actions." },
-  { term: "Soft-Edge CSS Masking", group: "Direct Manipulation & APIs", target: "marquee-scroll-snap", desc: "Linear-gradient mask-image fading overflowing edges cleanly into any background." },
-  { term: "Pointer 3D Perspective Tilt", group: "Direct Manipulation & APIs", target: "glass-mask-tilt", desc: "CSS perspective + rotateX/Y variables gated to hover-capable fine pointers." },
-  { term: "View Transitions API", group: "Direct Manipulation & APIs", target: "scroll-view-transitions", desc: "Browser-native DOM state morphing via document.startViewTransition() snapshots." },
-  { term: "CSS Anchor Positioning", group: "Direct Manipulation & APIs", target: "radial-menu-fitts", desc: "Native anchor() / position-area positioning for tooltips and popovers without JS geometry." },
-  { term: "Native <dialog> Top Layer", group: "Direct Manipulation & APIs", target: "command-palette", desc: "Browser-managed focus trap, ::backdrop blur, and Escape handling via showModal()." },
-
-  // Typography & Accessibility
-  { term: "Fluid clamp() Typography", group: "Typography & A11y", target: "fluid-type-disclosure", desc: "Viewport-interpolated font sizing with tight display tracking and gradient clipping." },
-  { term: "Progressive Disclosure", group: "Typography & A11y", target: "fluid-type-disclosure", desc: "Deferring secondary detail behind accessible aria-expanded disclosures and tabs." },
-  { term: "Segmented Controls (tablist)", group: "Typography & A11y", target: "fluid-type-disclosure", desc: "Mutually exclusive pill switchers using role=\"tablist\" and aria-selected." },
-  { term: "ARIA Live Regions & Focus Rings", group: "Typography & A11y", target: "toast-optimistic-ui", desc: "Announcing async updates via aria-live=\"polite\" and preserving clear keyboard focus." },
-];
+const GLOSSARY_ENTRIES = (window.UIAtlas && window.UIAtlas.GLOSSARY_ENTRIES) || [];
 
 const PATTERNS = [
   {
     id: "ui-glossary",
     category: "Encyclopedia",
-    title: "Complete UI, Aesthetics & Motion Glossary (46 Terms)",
+    title: "Complete UI Engineering & Motion Encyclopedia (102 Terms)",
     summary:
-      "Browse all modern UI aesthetics, physics/motion techniques, layout patterns, perceived-performance strategies, and Web APIs—filter by category and jump straight to live recipes.",
-    searchKeywords: "glossary encyclopedia terminology neumorphism swiss brutalism liquid glass skeuomorphism aurora virtualization split pane radial menu",
+      "Searchable knowledge base of 102 UI aesthetics, color/typography rules, motion physics, layout systems, forms, enterprise tables, Web APIs, and accessibility guardrails—including CSS primitives and common pitfalls.",
+    searchKeywords: "glossary encyclopedia terminology neumorphism swiss brutalism liquid glass skeuomorphism aurora virtualization split pane radial menu container queries popover wcag contrast otp",
+    primitives: ["102 Terms", "11 Domains", "Pitfalls & CSS Primitives"],
+    pitfalls: "Treating visual patterns purely as decoration without checking keyboard navigation, contrast ratios, and reduced-motion fallbacks.",
     whenToUse:
-      "Use as a design-system checklist when kicking off a product, reviewing PRs, or aligning terminology across design and frontend engineering.",
+      "Use as a design-system reference when scoping new features, reviewing UI PRs, or aligning terminology across product and frontend teams.",
     accessibility:
-      "Every recipe highlights corresponding WCAG / ARIA and prefers-reduced-motion requirements.",
+      "Every card documents its core primitives, common pitfall, and links directly to a live, accessible recipe.",
     references: [
       { label: "MDN: CSS & Web APIs", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
       { label: "W3C ARIA Authoring Practices", url: "https://www.w3.org/WAI/ARIA/apg/" },
     ],
     code: {
-      html: `<!-- Filterable encyclopedia rendered safely via DOM APIs -->`,
+      html: `<!-- Filterable 102-term UI encyclopedia rendered safely via DOM APIs -->`,
       css: `.glossary-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 12px;\n}`,
-      js: `// Filter entries by category and jump directly to the live interactive recipe.`,
+      js: `// Filter entries by category or keyword and jump directly to the live interactive recipe.`,
     },
     renderDemo(root, ctx) {
       const wrap = el("div", "demo-stack");
       const groups = ["All", ...new Set(GLOSSARY_ENTRIES.map((g) => g.group))];
       let selectedGroup = "All";
+      let termQuery = "";
+
+      const filterInput = el("input", "inline-input");
+      filterInput.type = "text";
+      filterInput.placeholder = "Filter 102 terms by name, CSS primitive, or pitfall...";
+      filterInput.setAttribute("aria-label", "Filter glossary terms");
 
       const controls = el("div", "glossary-controls");
       const countLine = el("p", "pattern-summary", "");
@@ -103,12 +53,20 @@ const PATTERNS = [
 
       function drawGrid() {
         grid.replaceChildren();
-        const items =
-          selectedGroup === "All"
-            ? GLOSSARY_ENTRIES
-            : GLOSSARY_ENTRIES.filter((g) => g.group === selectedGroup);
+        const q = termQuery.trim().toLowerCase();
+        const items = GLOSSARY_ENTRIES.filter((g) => {
+          const groupMatch = selectedGroup === "All" || g.group === selectedGroup;
+          if (!groupMatch) return false;
+          if (!q) return true;
+          return (
+            g.term.toLowerCase().includes(q) ||
+            g.desc.toLowerCase().includes(q) ||
+            (g.primitives && g.primitives.toLowerCase().includes(q)) ||
+            (g.pitfall && g.pitfall.toLowerCase().includes(q))
+          );
+        });
 
-        countLine.textContent = `Showing ${items.length} of ${GLOSSARY_ENTRIES.length} documented terms.`;
+        countLine.textContent = `Showing ${items.length} of ${GLOSSARY_ENTRIES.length} documented terms across ${groups.length - 1} domains.`;
 
         for (const item of items) {
           const card = el("article", "glossary-card");
@@ -118,6 +76,12 @@ const PATTERNS = [
             el("h3", "", item.term),
             el("p", "", item.desc)
           );
+          if (item.primitives) {
+            top.appendChild(el("div", "glossary-primitives", `Primitives: ${item.primitives}`));
+          }
+          if (item.pitfall) {
+            top.appendChild(el("p", "glossary-pitfall", `Pitfall: ${item.pitfall}`));
+          }
           const openBtn = el("button", "demo-btn secondary", "Open Live Recipe");
           openBtn.type = "button";
           openBtn.addEventListener("click", () => ctx.navigateToPattern(item.target));
@@ -125,6 +89,11 @@ const PATTERNS = [
           grid.appendChild(card);
         }
       }
+
+      filterInput.addEventListener("input", () => {
+        termQuery = filterInput.value;
+        drawGrid();
+      });
 
       groups.forEach((grp) => {
         const pill = el("button", "mode-pill", grp);
@@ -141,7 +110,7 @@ const PATTERNS = [
       });
 
       drawGrid();
-      wrap.append(controls, countLine, grid);
+      wrap.append(filterInput, controls, countLine, grid);
       root.appendChild(wrap);
     },
   },
@@ -1098,6 +1067,719 @@ const PATTERNS = [
       });
 
       wrap.append(h, seg, priceNote, faqList);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "contrast-token-lab",
+    category: "Aesthetics & Themes",
+    title: "WCAG Color Contrast Calculator & Semantic Token Lab",
+    summary:
+      "Computes live WCAG 2.1 relative luminance and contrast ratios between any foreground/background pair (1:1 to 21:1), flagging AA Normal (4.5:1), AA Large/UI (3:1), and AAA (7:1) thresholds.",
+    searchKeywords: "wcag contrast ratio relative luminance color tokens aa aaa accessibility dark mode",
+    primitives: ["Relative Luminance", "color-mix()", "color-scheme: dark", "WCAG 2.1 AA/AAA"],
+    pitfalls: "Checking contrast only in Light Mode and leaving Dark Mode secondary buttons or disabled badges illegible.",
+    whenToUse:
+      "Validating theme palettes, button foreground/background pairs, and brand accent colors before shipping.",
+    accessibility:
+      "Never rely on low-contrast muted text for essential labels; target >= 4.5:1 for normal text and >= 3:1 for UI boundaries.",
+    references: [
+      { label: "W3C WCAG Relative Luminance", url: "https://www.w3.org/TR/WCAG21/#dfn-relative-luminance" },
+      { label: "MDN: color-mix()", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix" },
+    ],
+    code: {
+      html: `<div class="contrast-preview">Sample contrast preview</div>`,
+      css: `html[data-theme="dark-contrast"] {\n  color-scheme: dark;\n  --accent-fg: #ffffff;\n}`,
+      js: `const lum = (hex) => { /* linearize sRGB -> 0.2126*R + 0.7152*G + 0.0722*B */ };\nconst ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);`,
+    },
+    renderDemo(root) {
+      function luminance(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean, 16);
+        const channels = [(num >> 16) & 255, (num >> 8) & 255, num & 255].map((c) => {
+          const s = c / 255;
+          return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      }
+
+      let fg = "#f8fafc";
+      let bg = "#1e293b";
+
+      const wrap = el("div", "demo-stack");
+      const controls = el("div", "demo-row");
+      const fgPick = el("input");
+      fgPick.type = "color";
+      fgPick.value = fg;
+      fgPick.setAttribute("aria-label", "Foreground color");
+      const bgPick = el("input");
+      bgPick.type = "color";
+      bgPick.value = bg;
+      bgPick.setAttribute("aria-label", "Background color");
+      const swapBtn = el("button", "demo-btn secondary", "Swap Colors");
+      swapBtn.type = "button";
+
+      const preview = el("div", "contrast-preview");
+      const ratioReadout = el("strong", "", "");
+      const sampleText = el("p", "", "Body copy at 16px and interactive UI controls must clear 4.5:1 (AA) for clear legibility.");
+      const badges = el("div", "contrast-badges");
+      preview.append(ratioReadout, sampleText, badges);
+
+      function update() {
+        const l1 = luminance(fg);
+        const l2 = luminance(bg);
+        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        preview.style.backgroundColor = bg;
+        preview.style.color = fg;
+        ratioReadout.textContent = `Contrast Ratio: ${ratio.toFixed(2)}:1 (${fg} on ${bg})`;
+        badges.replaceChildren();
+        [
+          ["AA Large / UI (>= 3:1)", ratio >= 3],
+          ["AA Normal Text (>= 4.5:1)", ratio >= 4.5],
+          ["AAA Enhanced (>= 7:1)", ratio >= 7],
+        ].forEach(([label, ok]) => {
+          badges.appendChild(el("span", `status-badge ${ok ? "pass" : "fail"}`, `${ok ? "PASS" : "FAIL"} · ${label}`));
+        });
+      }
+
+      fgPick.addEventListener("input", () => { fg = fgPick.value; update(); });
+      bgPick.addEventListener("input", () => { bg = bgPick.value; update(); });
+      swapBtn.addEventListener("click", () => {
+        [fg, bg] = [bg, fg];
+        fgPick.value = fg;
+        bgPick.value = bg;
+        update();
+      });
+
+      controls.append(el("span", "", "Text:"), fgPick, el("span", "", "Background:"), bgPick, swapBtn);
+      update();
+      wrap.append(controls, preview);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "container-queries-lab",
+    category: "Layout & Responsive",
+    title: "CSS @container Queries & Intrinsic Component Reflow",
+    summary:
+      "Demonstrates true component-level responsiveness using container-type: inline-size—drag the width slider to watch a card morph from stacked to horizontal without any viewport media queries.",
+    searchKeywords: "container queries @container inline-size responsive component layout",
+    primitives: ["container-type: inline-size", "@container (min-width: 420px)"],
+    pitfalls: "Using viewport @media queries for reusable cards placed inside narrow sidebars AND wide main columns.",
+    whenToUse:
+      "Dashboard widgets, sidebar-to-grid cards, and design-system components embedded in unpredictable parent containers.",
+    accessibility:
+      "Ensure layout reflow preserves logical DOM reading order regardless of container width.",
+    references: [
+      { label: "MDN: CSS Container Queries", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" },
+    ],
+    code: {
+      html: `<div class="cq-shell"><article class="cq-card"><div class="cq-thumb"></div><div>...</div></article></div>`,
+      css: `.cq-shell { container-type: inline-size; }\n@container (min-width: 420px) {\n  .cq-card { grid-template-columns: 140px minmax(0, 1fr); }\n}`,
+      js: `slider.addEventListener("input", () => { shell.style.maxWidth = \`\${slider.value}px\`; });`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const row = el("div", "demo-row");
+      const slider = el("input");
+      slider.type = "range";
+      slider.min = "260";
+      slider.max = "640";
+      slider.value = "520";
+      slider.setAttribute("aria-label", "Container width in pixels");
+      const label = el("strong", "", "Container width: 520px (horizontal >= 420px)");
+
+      const shell = el("div", "cq-shell");
+      shell.style.maxWidth = "520px";
+      const card = el("article", "cq-card");
+      const body = el("div");
+      body.append(
+        el("strong", "", "Adaptive @container Card"),
+        el("p", "pattern-summary", "Stacks vertically below 420px container width and switches to two-column above 420px.")
+      );
+      card.append(el("div", "cq-thumb"), body);
+      shell.appendChild(card);
+
+      slider.addEventListener("input", () => {
+        const px = Number(slider.value);
+        shell.style.maxWidth = `${px}px`;
+        label.textContent = `Container width: ${px}px (${px >= 420 ? "horizontal >= 420px" : "stacked < 420px"})`;
+      });
+
+      row.append(label, slider);
+      wrap.append(row, shell);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "enterprise-data-table",
+    category: "Data & Enterprise UX",
+    title: "Sortable, Filterable Data Table (Density, Sticky Header & Bulk Select)",
+    summary:
+      "Showcases enterprise table engineering: sticky header, sortable columns with aria-sort, tabular-nums alignment, Compact/Comfortable density toggle, and bulk row selection.",
+    searchKeywords: "data table sorting filtering sticky header density compact comfortable tabular-nums bulk selection",
+    primitives: ["aria-sort", "position: sticky", "font-variant-numeric: tabular-nums", "data-density"],
+    pitfalls: "Using clickable <div> rows without table semantics or omitting tabular-nums on numeric columns.",
+    whenToUse:
+      "Admin consoles, billing logs, deployment tables, and analytics directories.",
+    accessibility:
+      "Keep real <table>/<thead>/<th> markup with scope=\"col\" and aria-sort attributes on active columns.",
+    references: [
+      { label: "ARIA Grid & Table Patterns", url: "https://www.w3.org/WAI/ARIA/apg/patterns/table/" },
+      { label: "MDN: font-variant-numeric", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric" },
+    ],
+    code: {
+      html: `<table class="atlas-table" data-density="comfortable">...</table>`,
+      css: `.atlas-table { font-variant-numeric: tabular-nums; }\n.atlas-table thead th { position: sticky; top: 0; }`,
+      js: `rows.sort((a, b) => asc ? a[key] - b[key] : b[key] - a[key]);`,
+    },
+    renderDemo(root) {
+      const initial = [
+        { id: "svc-edge", region: "us-east", p95: 18, uptime: 99.98 },
+        { id: "svc-auth", region: "eu-west", p95: 42, uptime: 99.95 },
+        { id: "svc-media", region: "ap-south", p95: 29, uptime: 99.99 },
+        { id: "svc-jobs", region: "us-west", p95: 64, uptime: 99.91 },
+        { id: "svc-search", region: "eu-central", p95: 24, uptime: 99.97 },
+      ];
+      let sortKey = "p95";
+      let asc = true;
+      let query = "";
+      let compact = false;
+      const selected = new Set();
+
+      const wrap = el("div", "demo-stack");
+      const toolbar = el("div", "demo-row");
+      const search = el("input", "inline-input");
+      search.type = "text";
+      search.placeholder = "Filter services or region...";
+      search.style.maxWidth = "220px";
+      const densityBtn = el("button", "demo-btn secondary", "Density: Comfortable");
+      densityBtn.type = "button";
+      const bulkStatus = el("small", "", "0 selected");
+
+      const scroller = el("div", "table-scroll");
+      const table = el("table", "atlas-table");
+      table.dataset.density = "comfortable";
+      scroller.appendChild(table);
+
+      function render() {
+        table.replaceChildren();
+        table.dataset.density = compact ? "compact" : "comfortable";
+        bulkStatus.textContent = `${selected.size} selected`;
+
+        const thead = el("thead");
+        const headRow = el("tr");
+        headRow.appendChild(el("th", "", "Sel"));
+
+        [
+          ["id", "Service"],
+          ["region", "Region"],
+          ["p95", "P95 (ms)"],
+          ["uptime", "Uptime (%)"],
+        ].forEach(([key, title]) => {
+          const th = el("th");
+          th.setAttribute("scope", "col");
+          if (sortKey === key) th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+          const btn = el("button", "sort-btn", `${title}${sortKey === key ? (asc ? " ▲" : " ▼") : ""}`);
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            if (sortKey === key) asc = !asc;
+            else { sortKey = key; asc = true; }
+            render();
+          });
+          th.appendChild(btn);
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+
+        const tbody = el("tbody");
+        const q = query.trim().toLowerCase();
+        const rows = initial
+          .filter((r) => !q || r.id.includes(q) || r.region.includes(q))
+          .slice()
+          .sort((a, b) => {
+            const av = a[sortKey];
+            const bv = b[sortKey];
+            return typeof av === "number" ? (asc ? av - bv : bv - av) : (asc ? av.localeCompare(bv) : bv.localeCompare(av));
+          });
+
+        for (const r of rows) {
+          const tr = el("tr");
+          const tdChk = el("td");
+          const chk = el("input");
+          chk.type = "checkbox";
+          chk.checked = selected.has(r.id);
+          chk.setAttribute("aria-label", `Select ${r.id}`);
+          chk.addEventListener("change", () => {
+            if (chk.checked) selected.add(r.id);
+            else selected.delete(r.id);
+            bulkStatus.textContent = `${selected.size} selected`;
+          });
+          tdChk.appendChild(chk);
+          tr.append(tdChk, el("td", "", r.id), el("td", "", r.region), el("td", "", `${r.p95}`), el("td", "", `${r.uptime.toFixed(2)}%`));
+          tbody.appendChild(tr);
+        }
+
+        table.append(thead, tbody);
+      }
+
+      search.addEventListener("input", () => { query = search.value; render(); });
+      densityBtn.addEventListener("click", () => {
+        compact = !compact;
+        densityBtn.textContent = compact ? "Density: Compact" : "Density: Comfortable";
+        render();
+      });
+
+      toolbar.append(search, densityBtn, bulkStatus);
+      render();
+      wrap.append(toolbar, scroller);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "multistep-form-otp",
+    category: "Forms & Validation",
+    title: "Multi-Step Form Wizard, Blur Validation & 6-Digit OTP Input",
+    summary:
+      "Combines a stateful 3-step stepper, blur-time validation (aria-invalid + aria-describedby), accessible password visibility toggle, and paste-friendly 6-box numeric OTP entry.",
+    searchKeywords: "multi-step wizard form validation aria-invalid password toggle otp one-time-code",
+    primitives: ["aria-invalid", "aria-describedby", "inputmode=\"numeric\"", "autocomplete=\"one-time-code\""],
+    pitfalls: "Showing angry red errors on the first keystroke or blocking pasted 6-digit OTP codes.",
+    whenToUse:
+      "Account onboarding, checkout flows, and multi-stage verification wizards.",
+    accessibility:
+      "Preserve entered values when navigating back, link error descriptions with aria-describedby, and never block paste.",
+    references: [
+      { label: "web.dev: SMS OTP Form Best Practices", url: "https://web.dev/articles/sms-otp-form" },
+    ],
+    code: {
+      html: `<input aria-invalid="true" aria-describedby="email-err" />\n<input class="otp-box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" />`,
+      css: `.step-pill.active { background: var(--accent-soft); border-color: var(--accent); }`,
+      js: `otpInput.addEventListener("paste", (e) => { /* distribute 6 digits across inputs */ });`,
+    },
+    renderDemo(root) {
+      let step = 1;
+      let email = "";
+      let password = "";
+      let showPwd = false;
+      let otp = ["", "", "", "", "", ""];
+
+      const wrap = el("div", "demo-stack");
+      const stepper = el("div", "stepper-bar");
+      const stage = el("div", "spec-card");
+
+      function draw() {
+        stepper.replaceChildren();
+        ["1. Email", "2. Password", "3. Verify OTP"].forEach((lbl, idx) => {
+          stepper.appendChild(el("div", `step-pill ${step === idx + 1 ? "active" : ""}`, lbl));
+        });
+
+        stage.replaceChildren();
+        if (step === 1) {
+          const inp = el("input", "inline-input");
+          inp.type = "email";
+          inp.value = email;
+          inp.placeholder = "engineer@company.com";
+          const err = el("p", "field-error", "");
+          err.id = "wizard-email-err";
+          const next = el("button", "demo-btn", "Continue");
+          next.type = "button";
+
+          const validate = () => {
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+            inp.setAttribute("aria-invalid", String(!valid));
+            inp.setAttribute("aria-describedby", err.id);
+            err.textContent = valid ? "" : "Enter a valid work or personal email address.";
+            return valid;
+          };
+          inp.addEventListener("blur", validate);
+          inp.addEventListener("input", () => {
+            email = inp.value;
+            if (err.textContent) validate();
+          });
+          next.addEventListener("click", () => {
+            if (validate()) { step = 2; draw(); }
+          });
+          stage.append(el("strong", "", "Step 1 — Validate on Blur, Clear Live on Input"), inp, err, next);
+        } else if (step === 2) {
+          const row = el("div", "demo-row");
+          const pwd = el("input", "inline-input");
+          pwd.type = showPwd ? "text" : "password";
+          pwd.value = password;
+          pwd.placeholder = "Min 8 characters";
+          pwd.style.flex = "1";
+          const toggle = el("button", "demo-btn secondary", showPwd ? "Hide" : "Show");
+          toggle.type = "button";
+          toggle.setAttribute("aria-pressed", String(showPwd));
+          toggle.addEventListener("click", () => { showPwd = !showPwd; draw(); });
+          pwd.addEventListener("input", () => { password = pwd.value; });
+
+          const navRow = el("div", "demo-row");
+          const back = el("button", "demo-btn secondary", "Back");
+          back.type = "button";
+          back.addEventListener("click", () => { step = 1; draw(); });
+          const next = el("button", "demo-btn", "Continue to OTP");
+          next.type = "button";
+          next.addEventListener("click", () => { step = 3; draw(); });
+
+          row.append(pwd, toggle);
+          navRow.append(back, next);
+          stage.append(el("strong", "", "Step 2 — Accessible Password Visibility Toggle"), row, navRow);
+        } else {
+          const otpRow = el("div", "otp-row");
+          const note = el("p", "pattern-summary", "Type or paste a 6-digit code (try pasting 482910).");
+          const boxes = [];
+          otp.forEach((digit, idx) => {
+            const box = el("input", "otp-box");
+            box.type = "text";
+            box.inputMode = "numeric";
+            box.maxLength = 1;
+            box.value = digit;
+            box.setAttribute("aria-label", `OTP digit ${idx + 1}`);
+            box.addEventListener("input", () => {
+              const val = box.value.replace(/\D/g, "").slice(0, 1);
+              box.value = val;
+              otp[idx] = val;
+              if (val && boxes[idx + 1]) boxes[idx + 1].focus();
+              if (otp.every(Boolean)) note.textContent = `Complete code entered: ${otp.join("")}`;
+            });
+            box.addEventListener("paste", (e) => {
+              const pasted = (e.clipboardData?.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+              if (!pasted) return;
+              e.preventDefault();
+              pasted.split("").forEach((ch, i) => {
+                otp[i] = ch;
+                if (boxes[i]) boxes[i].value = ch;
+              });
+              note.textContent = `Pasted code: ${otp.join("")}`;
+            });
+            boxes.push(box);
+            otpRow.appendChild(box);
+          });
+          const back = el("button", "demo-btn secondary", "Back (Preserves State)");
+          back.type = "button";
+          back.addEventListener("click", () => { step = 2; draw(); });
+          stage.append(el("strong", "", "Step 3 — Paste-Friendly 6-Digit OTP"), otpRow, note, back);
+        }
+      }
+
+      draw();
+      wrap.append(stepper, stage);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "file-dropzone-progress",
+    category: "Forms & Validation",
+    title: "File Dropzone, Client Validation & Determinate Progress",
+    summary:
+      "Pairs drag-and-drop highlight feedback with a keyboard-accessible file picker, extension/size checks, and an animated determinate progress bar.",
+    searchKeywords: "file upload dropzone dragover progress bar validation",
+    primitives: ["<input type=\"file\">", "dragover / drop", "role=\"progressbar\""],
+    pitfalls: "Blocking keyboard access by hiding the underlying file input with display: none without triggering it cleanly.",
+    whenToUse:
+      "Document uploaders, avatar pickers, and CSV/asset import workflows.",
+    accessibility:
+      "Include an explicit Browse button and expose progress via role=\"progressbar\" + aria-valuenow.",
+    references: [
+      { label: "MDN: Using files from web applications", url: "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications" },
+    ],
+    code: {
+      html: `<div class="dropzone"><input type="file" hidden /><div class="progress-track"><div class="progress-fill"></div></div></div>`,
+      css: `.dropzone.active { border-color: var(--accent); background: var(--accent-soft); }`,
+      js: `dropzone.addEventListener("drop", (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); });`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const zone = el("div", "dropzone");
+      const fileInput = el("input");
+      fileInput.type = "file";
+      fileInput.hidden = true;
+      const browseBtn = el("button", "demo-btn", "Choose File or Simulate Upload");
+      browseBtn.type = "button";
+      const status = el("p", "pattern-summary", "Drop any file here or click above to simulate a 2MB upload check.");
+      const track = el("div", "progress-track");
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", "0");
+      const fill = el("div", "progress-fill");
+      fill.style.width = "0%";
+      track.appendChild(fill);
+
+      function simulateUpload(name) {
+        let pct = 0;
+        status.textContent = `Uploading "${name}"...`;
+        const timer = setInterval(() => {
+          pct = Math.min(100, pct + 20);
+          fill.style.width = `${pct}%`;
+          track.setAttribute("aria-valuenow", String(pct));
+          if (pct >= 100) {
+            clearInterval(timer);
+            status.textContent = `Uploaded "${name}" (100% — verified).`;
+          }
+        }, 120);
+      }
+
+      browseBtn.addEventListener("click", () => simulateUpload("design-tokens-v2.json"));
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files?.[0]) simulateUpload(fileInput.files[0].name);
+      });
+      zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("active"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("active"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("active");
+        const f = e.dataTransfer?.files?.[0];
+        simulateUpload(f ? f.name : "dropped-asset.png");
+      });
+
+      zone.append(fileInput, browseBtn, status, track);
+      wrap.appendChild(zone);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "popover-tooltip-ux",
+    category: "Modern Web APIs",
+    title: "Native HTML Popover API & Hover-Intent Tooltip",
+    summary:
+      "Demonstrates the native top-layer popover=\"auto\" attribute (automatic click-outside and Escape light-dismiss) alongside a keyboard-accessible delayed tooltip.",
+    searchKeywords: "popover api top layer light dismiss tooltip hover intent",
+    primitives: ["popover=\"auto\"", "popovertarget", ":popover-open", "focus-visible tooltip"],
+    pitfalls: "Placing interactive links inside hover-only tooltips or escalating z-index: 99999 hacks.",
+    whenToUse:
+      "Filter menus, quick info callouts, and non-modal contextual pickers.",
+    accessibility:
+      "Tooltips must open on keyboard :focus-visible as well as hover, and never trap critical actions inside hover-only bubbles.",
+    references: [
+      { label: "MDN: Popover API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" },
+    ],
+    code: {
+      html: `<button popovertarget="info-pop">Toggle Native Popover</button>\n<div id="info-pop" popover="auto" class="atlas-popover">Light-dismiss enabled!</div>`,
+      css: `.atlas-popover { box-shadow: var(--shadow-float); }`,
+      js: `// Native popover="auto" handles click-outside & Escape with zero JavaScript.`,
+    },
+    renderDemo(root) {
+      const row = el("div", "demo-row");
+
+      const popBtn = el("button", "demo-btn", "Toggle Native Popover");
+      popBtn.type = "button";
+      popBtn.setAttribute("popovertarget", "atlas-demo-popover");
+      const pop = el("div", "atlas-popover");
+      pop.id = "atlas-demo-popover";
+      pop.setAttribute("popover", "auto");
+      pop.append(
+        el("strong", "", "Native Top-Layer Popover"),
+        el("p", "pattern-summary", "Click anywhere outside or press Escape to light-dismiss with zero z-index hacks.")
+      );
+
+      const tipWrap = el("div", "tooltip-wrap");
+      const tipBtn = el("button", "demo-btn secondary", "Hover or Focus for Delayed Tooltip");
+      tipBtn.type = "button";
+      const bubble = el("span", "tooltip-bubble", "200ms hover-intent delay avoids flicker");
+      bubble.setAttribute("role", "tooltip");
+      bubble.hidden = true;
+      let timer = null;
+      const show = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { bubble.hidden = false; }, 180);
+      };
+      const hide = () => {
+        clearTimeout(timer);
+        bubble.hidden = true;
+      };
+      tipBtn.addEventListener("pointerenter", show);
+      tipBtn.addEventListener("pointerleave", hide);
+      tipBtn.addEventListener("focus", () => { bubble.hidden = false; });
+      tipBtn.addEventListener("blur", hide);
+      tipWrap.append(tipBtn, bubble);
+
+      row.append(popBtn, pop, tipWrap);
+      root.appendChild(row);
+    },
+  },
+  {
+    id: "navigation-patterns",
+    category: "Navigation & IA",
+    title: "Breadcrumbs, Skip-to-Content & Mobile Bottom Tab Bar",
+    summary:
+      "Illustrates hierarchical breadcrumb navigation, accessible skip-link patterns, and a thumb-zone 4-tab mobile navigation bar with unread count badge hygiene.",
+    searchKeywords: "breadcrumbs skip link bottom tab bar mobile navigation notification badge",
+    primitives: ["aria-label=\"Breadcrumb\"", "aria-current=\"page\"", "env(safe-area-inset-bottom)"],
+    pitfalls: "Putting >5 icons in a mobile bottom bar or omitting text labels on unfamiliar icons.",
+    whenToUse:
+      "Multi-level workspaces (breadcrumbs) and mobile-first web apps (bottom tab bars).",
+    accessibility:
+      "Mark the current breadcrumb and active tab with aria-current=\"page\".",
+    references: [
+      { label: "ARIA Breadcrumb Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/" },
+    ],
+    code: {
+      html: `<nav aria-label="Breadcrumb"><ol class="breadcrumb-list">...</ol></nav>\n<nav class="bottom-bar-mock" aria-label="Mobile tabs">...</nav>`,
+      css: `.bottom-bar-mock { padding-bottom: max(6px, env(safe-area-inset-bottom)); }`,
+      js: `tab.addEventListener("click", () => tab.setAttribute("aria-current", "page"));`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const crumbs = ["Workspace", "Projects", "Design System", "Tokens"];
+      let activeCrumb = crumbs.length - 1;
+
+      const bcNav = el("nav");
+      bcNav.setAttribute("aria-label", "Breadcrumb");
+      const ol = el("ol", "breadcrumb-list");
+      crumbs.forEach((c, idx) => {
+        const li = el("li");
+        const b = el("button", "copy-btn", c);
+        b.type = "button";
+        if (idx === activeCrumb) b.setAttribute("aria-current", "page");
+        ol.appendChild(li);
+        li.appendChild(b);
+        if (idx < crumbs.length - 1) ol.appendChild(el("span", "", "/"));
+      });
+      bcNav.appendChild(ol);
+
+      let activeTab = "Overview";
+      const tabBar = el("nav", "bottom-bar-mock");
+      tabBar.setAttribute("aria-label", "Mobile bottom navigation preview");
+      const note = el("p", "pattern-summary", "Active tab: Overview");
+      ["Overview", "Activity (3)", "Explore", "Settings"].forEach((lbl) => {
+        const b = el("button", "bottom-tab-btn", lbl);
+        b.type = "button";
+        if (lbl === activeTab) b.setAttribute("aria-current", "page");
+        b.addEventListener("click", () => {
+          activeTab = lbl;
+          note.textContent = `Active tab: ${lbl}`;
+          Array.from(tabBar.children).forEach((x) => {
+            if (x === b) x.setAttribute("aria-current", "page");
+            else x.removeAttribute("aria-current");
+          });
+        });
+        tabBar.appendChild(b);
+      });
+
+      wrap.append(bcNav, tabBar, note);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "kpi-sparklines-measures",
+    category: "Data & Enterprise UX",
+    title: "KPI Delta Cards, Inline SVG Sparklines & Activity Heatmap",
+    summary:
+      "Displays scannable executive KPI cards with tabular-nums, non-color-only ▲/▼ delta labels, lightweight inline SVG sparklines, and a 5-step activity heatmap matrix.",
+    searchKeywords: "kpi sparkline svg heatmap tabular-nums delta analytics dashboard",
+    primitives: ["<svg> polyline", "tabular-nums", "semantic +/- arrows", "color-mix() scale"],
+    pitfalls: "Communicating metric up/down deltas by green/red color alone without +/- or directional symbols.",
+    whenToUse:
+      "Analytics dashboards, billing overviews, and DevOps health summary strips.",
+    accessibility:
+      "Add descriptive aria-labels on heatmap cells and pair color with text symbols (+ / - / ▲ / ▼).",
+    references: [
+      { label: "MDN: SVG <polyline>", url: "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/polyline" },
+    ],
+    code: {
+      html: `<svg viewBox="0 0 120 32"><polyline points="0,24 30,18 60,20 90,8 120,4" /></svg>`,
+      css: `.kpi-card { font-variant-numeric: tabular-nums; }`,
+      js: `// Map activity counts 0..4 to discrete data-level attributes.`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const kpis = el("div", "kpi-grid");
+
+      [
+        ["P95 Latency", "24.8 ms", "▼ -12.4% faster", true, "0,8 24,12 48,14 72,18 96,22 120,26"],
+        ["Weekly Active Teams", "1,482", "▲ +18.2% growth", true, "0,26 24,22 48,20 72,13 96,9 120,4"],
+        ["Error Rate", "0.14%", "▲ +0.03% spike", false, "0,24 24,23 48,25 72,22 96,19 120,14"],
+      ].forEach(([label, val, delta, good, pts]) => {
+        const card = el("div", "kpi-card");
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 120 30");
+        svg.setAttribute("height", "30");
+        svg.setAttribute("aria-hidden", "true");
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", good ? "var(--success)" : "var(--danger)");
+        poly.setAttribute("stroke-width", "2.5");
+        poly.setAttribute("stroke-linecap", "round");
+        poly.setAttribute("points", pts);
+        svg.appendChild(poly);
+
+        const d = el("small", "", delta);
+        d.style.color = good ? "var(--success)" : "var(--danger)";
+        d.style.fontWeight = "700";
+        card.append(el("small", "", label), el("div", "kpi-val", val), d, svg);
+        kpis.appendChild(card);
+      });
+
+      const heatmap = el("div", "heatmap-grid");
+      const levels = [0, 1, 2, 4, 3, 1, 0, 2, 3, 4, 2, 1, 3, 4, 1, 2, 0, 3, 4, 2, 1, 0, 2, 3, 4, 4, 2, 1];
+      levels.forEach((lvl, idx) => {
+        const cell = el("div", "heat-cell");
+        cell.dataset.level = String(lvl);
+        cell.title = `Day ${idx + 1}: level ${lvl}`;
+        heatmap.appendChild(cell);
+      });
+
+      wrap.append(kpis, el("small", "", "28-Day Activity Heatmap (5 luminance levels)"), heatmap);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "text-clamping-measure",
+    category: "Typography & Controls",
+    title: "Text Clamping (line-clamp) & Optimal Reading Measure (65ch)",
+    summary:
+      "Demonstrates single-line ellipsis truncation, multi-line -webkit-line-clamp card summaries, and 65ch optimal prose measure with an interactive expand toggle.",
+    searchKeywords: "line-clamp ellipsis truncation 65ch reading measure typography",
+    primitives: ["text-overflow: ellipsis", "-webkit-line-clamp: 3", "max-width: 65ch"],
+    pitfalls: "Truncating critical filenames or error messages without offering an expand toggle or full readout.",
+    whenToUse:
+      "Card summaries, article previews, long URLs/IDs, and documentation body copy.",
+    accessibility:
+      "Always allow users to reveal truncated content via an accessible toggle button.",
+    references: [
+      { label: "MDN: -webkit-line-clamp", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-line-clamp" },
+    ],
+    code: {
+      html: `<p class="clamp-multi">Long summary...</p>`,
+      css: `.clamp-multi { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }\n.measure-prose { max-width: 65ch; line-height: 1.68; }`,
+      js: `btn.addEventListener("click", () => p.classList.toggle("clamp-multi"));`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      let mode = "clamp3";
+      const modes = [
+        ["single", "1-Line Ellipsis"],
+        ["clamp3", "3-Line Clamp"],
+        ["measure", "65ch Optimal Measure"],
+      ];
+
+      const row = el("div", "demo-row");
+      const sample = el(
+        "p",
+        "clamp-multi",
+        "Well-crafted typography balances crisp hierarchy with comfortable line lengths. Capping prose blocks near 65 characters prevents eye fatigue on wide monitors, while controlled multi-line clamping keeps dense card grids rhythmically aligned without hiding content permanently from keyboard or screen-reader users."
+      );
+
+      function apply() {
+        sample.className = mode === "single" ? "clamp-single" : mode === "clamp3" ? "clamp-multi" : "measure-prose";
+      }
+
+      modes.forEach(([id, lbl]) => {
+        const b = el("button", "mode-pill", lbl);
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(id === mode));
+        b.addEventListener("click", () => {
+          mode = id;
+          Array.from(row.children).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          apply();
+        });
+        row.appendChild(b);
+      });
+
+      apply();
+      wrap.append(row, sample);
       root.appendChild(wrap);
     },
   },

@@ -161,11 +161,24 @@ function renderPattern() {
   const useCard = el("div", "spec-card");
   useCard.append(el("h3", "", "When to Use"), el("p", "", pattern.whenToUse));
 
+  const pitfallCard = el("div", "spec-card");
+  pitfallCard.append(
+    el("h3", "", "Common Pitfalls"),
+    el("p", "", pattern.pitfalls || "Avoid coupling visual presentation tightly to raw DOM structure or omitting reduced-motion fallbacks.")
+  );
+
   const a11yCard = el("div", "spec-card");
   a11yCard.append(el("h3", "", "Accessibility & Motion"), el("p", "", pattern.accessibility));
 
   const refCard = el("div", "spec-card");
-  refCard.appendChild(el("h3", "", "External References"));
+  refCard.appendChild(el("h3", "", "Primitives & References"));
+  if (pattern.primitives && pattern.primitives.length) {
+    const chips = el("div", "primitive-chips");
+    for (const prim of pattern.primitives) {
+      chips.appendChild(el("span", "primitive-chip", prim));
+    }
+    refCard.appendChild(chips);
+  }
   const refList = el("div", "ref-list");
   for (const ref of pattern.references) {
     const a = el("a", "ref-link", ref.label);
@@ -176,7 +189,7 @@ function renderPattern() {
   }
   refCard.appendChild(refList);
 
-  specs.append(useCard, a11yCard, refCard);
+  specs.append(useCard, pitfallCard, a11yCard, refCard);
   docContent.appendChild(specs);
 }
 

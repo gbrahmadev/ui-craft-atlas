@@ -864,3 +864,345 @@
   color: var(--muted);
   font-size: 0.88rem;
 }
+
+
+/* Glossary Extra Metadata */
+.glossary-primitives {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+  margin-top: 6px;
+}
+
+.glossary-pitfall {
+  margin-top: 6px !important;
+  font-size: 0.78rem !important;
+  color: var(--text) !important;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--danger);
+}
+
+/* 16. WCAG Contrast Lab */
+.contrast-preview {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.contrast-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.status-badge.pass {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.status-badge.fail {
+  background: rgba(225, 29, 72, 0.16);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+/* 17. @container Query Lab */
+.cq-shell {
+  container-type: inline-size;
+  width: 100%;
+  margin-inline: auto;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--bg);
+}
+
+.cq-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.cq-thumb {
+  height: 76px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gradient);
+}
+
+@container (min-width: 420px) {
+  .cq-card {
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+  }
+  .cq-thumb {
+    height: 96px;
+  }
+}
+
+/* 18. Enterprise Data Table */
+.table-scroll {
+  max-height: 250px;
+  overflow: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.atlas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-table th,
+.atlas-table td {
+  padding: var(--cell-pad, 10px 12px);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.atlas-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-subtle);
+}
+
+.atlas-table[data-density="compact"] {
+  --cell-pad: 5px 10px;
+}
+
+.sort-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 19. Multi-Step Form & OTP */
+.stepper-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.step-pill {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: var(--pill);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.step-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.otp-row {
+  display: flex;
+  gap: 8px;
+}
+
+.otp-box {
+  width: 40px;
+  height: 46px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+/* 20. File Dropzone & Progress */
+.dropzone {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border);
+  background: var(--bg-elevated);
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.dropzone.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--pill);
+  background: var(--bg-subtle);
+  border: var(--border-width) solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  transition: width 180ms ease;
+}
+
+/* 21. Popover & Tooltip */
+.atlas-popover {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+  max-width: 300px;
+}
+
+.tooltip-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+/* 22. Navigation Patterns */
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.bottom-bar-mock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  padding: 6px;
+  gap: 4px;
+}
+
+.bottom-tab-btn {
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bottom-tab-btn[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* 23. KPI Sparklines & Heatmap */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.kpi-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  display: grid;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-val {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.heat-cell[data-level="1"] { background: color-mix(in srgb, var(--accent) 25%, var(--bg-elevated)); }
+.heat-cell[data-level="2"] { background: color-mix(in srgb, var(--accent) 52%, var(--bg-elevated)); }
+.heat-cell[data-level="3"] { background: color-mix(in srgb, var(--accent) 78%, var(--bg-elevated)); }
+.heat-cell[data-level="4"] { background: var(--accent); }
+
+/* 24. Text Clamping & Reading Measure */
+.clamp-single {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clamp-multi {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.measure-prose {
+  max-width: 65ch;
+  line-height: 1.68;
+}
