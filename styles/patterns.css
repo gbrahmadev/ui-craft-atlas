@@ -50,7 +50,7 @@
 
 .glossary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
 
@@ -85,9 +85,9 @@
   color: var(--muted);
 }
 
-/* 2. Rubber-Band Overscroll & Elastic Pull */
+/* 2. Rubber-Band Overscroll */
 .elastic-viewport {
-  height: 240px;
+  height: 230px;
   overflow: hidden;
   border-radius: var(--radius-md);
   border: var(--border-width) solid var(--border);
@@ -161,7 +161,7 @@
   pointer-events: none;
   background: radial-gradient(
     220px circle at var(--spot-x, -200px) var(--spot-y, -200px),
-    color-mix(in srgb, var(--accent) 20%, transparent),
+    color-mix(in srgb, var(--accent) 22%, transparent),
     transparent 70%
   );
   opacity: var(--spot-opacity, 0);
@@ -179,7 +179,7 @@
 
 /* 4. Magnetic Button & Spring Easing */
 .magnetic-zone {
-  padding: 34px;
+  padding: 32px;
   border-radius: var(--radius-md);
   border: 1px dashed var(--border);
   display: flex;
@@ -228,7 +228,164 @@
   transform: translateX(220px);
 }
 
-/* 5. Command Palette */
+/* 5. Split Pane (Master-Detail) & Inline Editing */
+.split-pane {
+  display: grid;
+  grid-template-columns: var(--split-left, 42%) 10px minmax(0, 1fr);
+  min-height: 210px;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.split-col {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.split-divider {
+  background: var(--bg-subtle);
+  border-inline: var(--border-width) solid var(--border);
+  cursor: col-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.inline-edit-trigger {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: text;
+}
+
+.inline-edit-trigger:hover,
+.inline-edit-trigger:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.inline-input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+
+/* 6. Radial Menu (Fitts's Law) */
+.radial-stage {
+  position: relative;
+  height: 240px;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+}
+
+.radial-hub {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.radial-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 7px 11px;
+  border-radius: var(--pill);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: transform 240ms var(--ease-spring), opacity 160ms ease;
+}
+
+.radial-hub.open .radial-item {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(calc(-50% + var(--rx, 0px)), calc(-50% + var(--ry, 0px))) scale(1);
+}
+
+/* 7. List Virtualization, Drag/Keyboard Reorder & Empty State */
+.virtual-viewport {
+  height: 180px;
+  overflow-y: auto;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  position: relative;
+}
+
+.virtual-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.virtual-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.reorder-list {
+  display: grid;
+  gap: 8px;
+}
+
+.reorder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  cursor: grab;
+}
+
+.empty-state-box {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+/* 8. Command Palette */
 .atlas-dialog {
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-md);
@@ -300,7 +457,7 @@
   color: var(--muted);
 }
 
-/* 6. Stacked Toast Deck & Optimistic UI */
+/* 9. Stacked Toast Deck & Optimistic UI */
 .toast-deck {
   display: grid;
   gap: 8px;
@@ -330,7 +487,7 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* 7. Skeleton Shimmer & Blur-Up */
+/* 10. Skeleton Shimmer & Blur-Up */
 @keyframes shimmer-sweep {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
@@ -373,7 +530,7 @@
   transform: scale(1.03);
 }
 
-/* 8. Infinite Marquee & Scroll-Snap Carousel */
+/* 11. Infinite Marquee & Scroll-Snap */
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -418,10 +575,10 @@
   box-shadow: var(--shadow-card);
 }
 
-/* 9. Scroll-Linked Hairline & Sticky Story Track */
+/* 12. Scroll Hairline & Sticky Story Track */
 .scroll-box {
   position: relative;
-  height: 250px;
+  height: 240px;
   overflow-y: auto;
   border-radius: var(--radius-md);
   border: var(--border-width) solid var(--border);
@@ -455,7 +612,7 @@
 }
 
 .sticky-stage-wrap {
-  height: 430px;
+  height: 410px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
@@ -472,7 +629,7 @@
 }
 
 .mask-chip {
-  padding: 11px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--bg-subtle);
   border: var(--border-width) solid var(--border);
@@ -480,7 +637,7 @@
   font-weight: 600;
 }
 
-/* 10. Glassmorphism & 3D Perspective Tilt */
+/* 13. Glassmorphism & 3D Tilt */
 .glass-stage {
   position: relative;
   overflow: hidden;
@@ -546,43 +703,102 @@
   }
 }
 
-/* 11. Aesthetic Comparison Matrix */
+/* 14. Aesthetic Matrix Cards (10 Visual Languages) */
 .aesthetic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 14px;
 }
 
-.card-brutal {
+.aes-card {
   padding: 16px;
-  border-radius: 4px;
-  border: 2px solid #111;
-  background: #fde047;
-  color: #111;
-  box-shadow: 4px 4px 0 #111;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  display: grid;
+  gap: 6px;
 }
 
-.card-clay {
-  padding: 16px;
+.aes-minimal {
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 10px 25px -12px rgba(17, 24, 39, 0.12);
+}
+
+.aes-swiss {
+  border-radius: 0;
+  border: 1px solid #18181b;
+  background: #f6f5f0;
+  color: #111111;
+  border-top: 4px solid #e12d1d;
+}
+
+.aes-brutal {
+  border-radius: 4px;
+  border: 2px solid #111111;
+  background: #fde047;
+  color: #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.aes-neu {
+  border-radius: 20px;
+  border: 0;
+  background: #e6ebf2;
+  color: #27303f;
+  box-shadow: 6px 6px 12px #c5ccd6, -6px -6px 12px #ffffff;
+}
+
+.aes-clay {
   border-radius: 24px;
+  border: 1px solid #ffffff;
   background: #eef2ff;
   color: #1e1b4b;
-  box-shadow:
-    10px 10px 20px rgba(99, 102, 241, 0.2),
-    inset -5px -5px 10px rgba(99, 102, 241, 0.14),
-    inset 5px 5px 10px #fff;
+  box-shadow: 10px 10px 20px rgba(99, 102, 241, 0.2), inset -5px -5px 10px rgba(99, 102, 241, 0.14), inset 5px 5px 10px #fff;
 }
 
-.card-tinted {
-  padding: 16px;
+.aes-skeuo {
+  border-radius: 10px;
+  border: 1px solid #bfb6a4;
+  background: linear-gradient(180deg, #faf7f0 0%, #eae4d7 100%);
+  color: #2a241b;
+  box-shadow: 0 2px 4px rgba(42, 36, 27, 0.2), inset 0 1px 0 #fff;
+}
+
+.aes-liquid {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.85), rgba(252, 231, 243, 0.85));
+  color: #0f172a;
+  backdrop-filter: blur(18px);
+}
+
+.aes-aurora {
   border-radius: 16px;
-  background: #fff;
-  color: #1f1f24;
-  border: 1px solid #ece8f0;
-  box-shadow: 0 18px 36px -14px rgba(109, 40, 217, 0.24);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: radial-gradient(circle at 20% 0%, #312e81, #090d16 70%);
+  color: #f8fafc;
 }
 
-/* 12. Fluid Typography, Segmented Control & Disclosure */
+.aes-terminal {
+  font-family: var(--font-mono);
+  border-radius: 2px;
+  border: 1px solid #22c55e;
+  background: #040805;
+  color: #4ade80;
+}
+
+.aes-neon {
+  border-radius: 14px;
+  border: 1px solid #22d3ee;
+  background: #070b14;
+  color: #e2f1ff;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+}
+
+/* 15. Fluid Typography, Segmented Control & Disclosure */
 .fluid-hero-title {
   margin: 0;
   font-size: clamp(1.9rem, 4.6vw, 3.3rem);

@@ -1,6 +1,7 @@
 :root {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-active: var(--font-sans);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -8,7 +9,7 @@
   --pill: 999px;
   --border-width: 1px;
 
-  /* Default: Light Editorial */
+  /* 1. Light Editorial (Minimalism) */
   --bg: #ffffff;
   --bg-subtle: #f7f7f9;
   --bg-elevated: #ffffff;
@@ -34,6 +35,7 @@
   );
 }
 
+/* 2. Dark Contrast */
 html[data-theme="dark-contrast"] {
   --bg: #111116;
   --bg-subtle: #181820;
@@ -49,6 +51,28 @@ html[data-theme="dark-contrast"] {
   --shadow-float: 0 28px 60px -16px rgba(0, 0, 0, 0.78);
 }
 
+/* 3. Swiss International Typographic Style */
+html[data-theme="swiss-grid"] {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --pill: 0px;
+  --border-width: 1px;
+  --bg: #f6f5f0;
+  --bg-subtle: #eceae2;
+  --bg-elevated: #f6f5f0;
+  --border: #18181b;
+  --text: #111111;
+  --muted: #4b4b52;
+  --accent: #e12d1d;
+  --accent-strong: #b91c1c;
+  --accent-soft: #fee2e2;
+  --accent-gradient: linear-gradient(90deg, #111111, #e12d1d);
+  --shadow-card: none;
+  --shadow-float: none;
+}
+
+/* 4. Neo-Brutalism */
 html[data-theme="neo-brutalist"] {
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -68,6 +92,26 @@ html[data-theme="neo-brutalist"] {
   --shadow-float: 7px 7px 0 #111111;
 }
 
+/* 5. Neumorphism (Soft UI) */
+html[data-theme="neumorphic"] {
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --border-width: 0px;
+  --bg: #e6ebf2;
+  --bg-subtle: #e6ebf2;
+  --bg-elevated: #e6ebf2;
+  --border: transparent;
+  --text: #27303f;
+  --muted: #5a667a;
+  --accent: #3b82f6;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #dce5f2;
+  --shadow-card: 7px 7px 14px #c5ccd6, -7px -7px 14px #ffffff;
+  --shadow-float: 12px 12px 24px #bec6d2, -12px -12px 24px #ffffff;
+}
+
+/* 6. Claymorphism */
 html[data-theme="claymorphic"] {
   --radius-sm: 16px;
   --radius-md: 24px;
@@ -91,6 +135,85 @@ html[data-theme="claymorphic"] {
     inset 8px 8px 16px rgba(255, 255, 255, 0.95);
 }
 
+/* 7. Tactile Skeuomorphic */
+html[data-theme="skeuomorphic"] {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --bg: #e8e3d9;
+  --bg-subtle: #ddd6c8;
+  --bg-elevated: linear-gradient(180deg, #faf7f0 0%, #eae4d7 100%);
+  --border: #bfb6a4;
+  --text: #2a241b;
+  --muted: #655b4b;
+  --accent: #b45309;
+  --accent-strong: #92400e;
+  --accent-soft: #fef3c7;
+  --shadow-card:
+    0 2px 4px rgba(42, 36, 27, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-float:
+    0 12px 24px rgba(42, 36, 27, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 8. Liquid Glass */
+html[data-theme="liquid-glass"] {
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --bg: radial-gradient(circle at 12% 15%, #dbeafe 0%, #ede9fe 38%, #fce7f3 75%, #f8fafc 100%);
+  --bg-subtle: rgba(255, 255, 255, 0.56);
+  --bg-elevated: rgba(255, 255, 255, 0.66);
+  --border: rgba(255, 255, 255, 0.85);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(14, 165, 233, 0.14);
+  --accent-gradient: linear-gradient(120deg, #0ea5e9, #8b5cf6 50%, #ec4899);
+  --shadow-card:
+    0 12px 32px rgba(15, 23, 42, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* 9. Aurora Mesh */
+html[data-theme="aurora-mesh"] {
+  --bg: radial-gradient(ellipse at 20% 0%, #1e1b4b 0%, #090d16 55%, #064e3b 120%);
+  --bg-subtle: rgba(17, 24, 39, 0.72);
+  --bg-elevated: rgba(24, 33, 52, 0.8);
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f8fafc;
+  --muted: #a5b4fc;
+  --accent: #10b981;
+  --accent-strong: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.18);
+  --accent-gradient: linear-gradient(120deg, #34d399, #38bdf8 50%, #c084fc);
+  --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* 10. Terminal / Hacker CRT */
+html[data-theme="terminal-crt"] {
+  --font-active: var(--font-mono);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --pill: 2px;
+  --bg: #040805;
+  --bg-subtle: #08110a;
+  --bg-elevated: #0b160e;
+  --border: #1e4628;
+  --text: #4ade80;
+  --muted: #22c55e;
+  --accent: #16a34a;
+  --accent-strong: #86efac;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --accent-gradient: linear-gradient(90deg, #4ade80, #22d3ee);
+  --shadow-card: 0 0 14px rgba(34, 197, 94, 0.14);
+  --shadow-float: 0 0 24px rgba(34, 197, 94, 0.24);
+}
+
+/* 11. Warm Coral */
 html[data-theme="warm-coral"] {
   --bg: #fff9f7;
   --bg-subtle: #fff0eb;
@@ -105,6 +228,7 @@ html[data-theme="warm-coral"] {
   --shadow-card: 0 14px 34px -12px rgba(159, 18, 57, 0.16);
 }
 
+/* 12. Cyber Neon */
 html[data-theme="cyber-neon"] {
   --bg: #070b14;
   --bg-subtle: #0d1424;

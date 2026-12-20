@@ -4,10 +4,11 @@
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-active);
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  min-height: 100vh;
 }
 
 .sr-only {
@@ -59,7 +60,7 @@ body {
 
 .brand-sub {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--muted);
 }
 
@@ -130,7 +131,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   padding: 12px 24px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  background: color-mix(in srgb, var(--bg-subtle) 85%, transparent);
   backdrop-filter: saturate(160%) blur(16px);
   border-bottom: var(--border-width) solid var(--border);
 }
@@ -140,18 +141,30 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .toolbar-label {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--muted);
-  margin-right: 4px;
+}
+
+.theme-select {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
 }
 
 .mode-pill {
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: var(--pill);
   border: var(--border-width) solid var(--border);
   background: var(--bg-elevated);
@@ -160,6 +173,7 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--shadow-card);
 }
 
 .mode-pill[aria-pressed="true"] {
@@ -235,6 +249,7 @@ body {
   background: var(--bg-subtle);
   padding: 24px;
   box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
   transition: max-width 220ms ease;
 }
 

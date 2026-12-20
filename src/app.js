@@ -10,15 +10,22 @@ const state = {
 const sidebarNav = document.getElementById("sidebarNav");
 const docContent = document.getElementById("docContent");
 const searchInput = document.getElementById("patternSearch");
+const themeSelect = document.getElementById("themeSelect");
 const motionToggle = document.getElementById("motionToggle");
 const viewportToggle = document.getElementById("viewportToggle");
-const themeButtons = Array.from(document.querySelectorAll("[data-theme-btn]"));
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function setTheme(themeId) {
+  document.documentElement.dataset.theme = themeId;
+  if (themeSelect && themeSelect.value !== themeId) {
+    themeSelect.value = themeId;
+  }
 }
 
 function navigateToPattern(id) {
@@ -36,7 +43,8 @@ function getFilteredPatterns() {
       p.title.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       p.summary.toLowerCase().includes(q) ||
-      p.code.css.toLowerCase().includes(q)
+      p.code.css.toLowerCase().includes(q) ||
+      (p.searchKeywords && p.searchKeywords.toLowerCase().includes(q))
   );
 }
 
@@ -51,7 +59,7 @@ function renderSidebar() {
   }
 
   if (grouped.size === 0) {
-    sidebarNav.appendChild(el("p", "pattern-summary", "No matching patterns."));
+    sidebarNav.appendChild(el("p", "pattern-summary", "No matching patterns or terms."));
     return;
   }
 
@@ -105,7 +113,7 @@ function renderPattern() {
 
   if (state.activeTab === "preview") {
     const frame = el("section", "preview-frame");
-    pattern.renderDemo(frame, { navigateToPattern });
+    pattern.renderDemo(frame, { navigateToPattern, setTheme });
     docContent.appendChild(frame);
   } else {
     const langBar = el("div", "demo-row");
@@ -170,11 +178,8 @@ function renderPattern() {
   docContent.appendChild(specs);
 }
 
-themeButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.documentElement.dataset.theme = btn.dataset.themeBtn;
-    themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-  });
+themeSelect.addEventListener("change", () => {
+  setTheme(themeSelect.value);
 });
 
 motionToggle.addEventListener("click", () => {

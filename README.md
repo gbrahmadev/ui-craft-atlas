@@ -1,38 +1,27 @@
 # ui-craft-atlas
 
-A **zero-build**, interactive **UI Engineering, Motion & Design-System Cookbook** built with pure HTML, modular CSS (design tokens, `linear()` springs, scroll-driven animations, masks, 3D transforms, glassmorphism, neo-brutalism, claymorphism), and lightweight vanilla ES modules.
+A **zero-build**, interactive **UI Engineering, Aesthetics & Motion Cookbook** built with pure HTML, modular CSS (design tokens, `linear()` springs, scroll-driven animations, masks, 3D transforms, glassmorphism, liquid glass, neumorphism, claymorphism, swiss grid, neo-brutalism, skeuomorphism, aurora mesh, terminal CRT), and lightweight vanilla ES modules.
 
-Designed as an evergreen frontend reference so engineers can browse standard UI terminology, test interactions live across 6 theme aesthetics and motion modes, and copy framework-agnostic code directly into any stack.
+Designed as an evergreen reference encyclopedia so engineers and designers can browse **46+ standard UI/UX terminologies**, preview **12 live theme aesthetics**, test **motion & viewport modes**, and copy framework-agnostic code directly into any stack.
 
 ---
 
 ## Live Mode Controls
 
-- **6 Aesthetic Themes:** `Light`, `Dark`, `Neo-Brutal`, `Clay`, `Warm Coral`, `Cyber Neon`
+- **12 Aesthetic Themes:** `Light Editorial`, `Dark Contrast`, `Swiss International`, `Neo-Brutalism`, `Neumorphism (Soft UI)`, `Claymorphism`, `Tactile Skeuomorphic`, `Liquid Glass`, `Aurora Mesh`, `Terminal / Hacker CRT`, `Warm Coral`, `Cyber Neon`
 - **Motion Toggle:** `Motion: Full` vs. `Motion: Reduced` (`prefers-reduced-motion` testing)
 - **Viewport Frame:** `Desktop` vs. `Mobile (390px)`
 - **Code Tabs:** Copyable `HTML`, `CSS`, and `JS` snippets for every recipe
 
 ---
 
-## Cookbook Categories
+## Included Categories & Recipes
 
-1. **Encyclopedia:** Interactive **UI & Motion Terminology Glossary** (22+ industry terms with category filters and direct jump-links to live recipes).
-2. **Physics & Micro-Interactions:**
-   - Rubber-Band Overscroll & Elastic Pull Physics (exponential damping + `linear()` snap-back)
-   - Magnetic CTA Pill & `linear()` Spring vs. `cubic-bezier` Comparison
-   - Stacked Toast Deck (Sonner-style) & Optimistic UI Rollback
-3. **Layout & Navigation:**
-   - Bento Grid & Cursor Spotlight Illumination
-   - Command Palette (`Cmd/Ctrl + K`) & Keyboard Quick-Jump
-   - Infinite Marquee Ticker & CSS Scroll-Snap Carousel
-4. **Scroll & Modern Web APIs:**
-   - Scroll-Linked Progress Hairline, Sticky Track & View Transitions API
-   - Skeleton Shimmer & Blur-Up Perceived Performance States
-5. **Surfaces, Aesthetics & Controls:**
-   - Glassmorphism, Soft-Edge `mask-image` & Pointer 3D Tilt
-   - Aesthetic Modes Matrix (Neo-Brutalism vs. Claymorphism vs. Tinted Shadows)
-   - Fluid `clamp()` Typography, Segmented Control & Progressive Disclosure
+1. **Encyclopedia:** Filterable **Complete UI & Motion Glossary (46+ Terms)** across 7 categories with jump-links to live recipes.
+2. **Physics & Micro-Interactions:** Rubber-Band Overscroll & Elastic Pull, Magnetic CTA & `linear()` Spring Easing, Stacked Toast Deck & Optimistic UI Rollback.
+3. **Layout, Ergonomics & Navigation:** Bento Grid & Cursor Spotlight, Command Palette (`Cmd/Ctrl + K`), Split Pane (Resizable Master-Detail) & Inline Editing, Radial Context Menu (Fitts's Law), Infinite Marquee & CSS Scroll-Snap Carousel.
+4. **Performance & Scale:** List Virtualization (Windowing 10k rows), Drag/Keyboard Reorder & Empty-State Onboarding, Skeleton Shimmer & Blur-Up Media Loading.
+5. **Scroll, Surfaces & Controls:** Scroll-Linked Hairline + Sticky Track + View Transitions API, Glassmorphism & 3D Perspective Tilt, 10-Style Aesthetic Matrix, Fluid `clamp()` Type + Segmented Controls + Progressive Disclosure.
 
 ---
 
