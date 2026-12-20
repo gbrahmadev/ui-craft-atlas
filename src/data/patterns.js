@@ -17,11 +17,11 @@ const PATTERNS = [
   {
     id: "ui-glossary",
     category: "Encyclopedia",
-    title: "Complete UI Engineering & Motion Encyclopedia (102 Terms)",
+    title: "Complete UI Engineering & Motion Encyclopedia (132 Terms)",
     summary:
-      "Searchable knowledge base of 102 UI aesthetics, color/typography rules, motion physics, layout systems, forms, enterprise tables, Web APIs, and accessibility guardrails—including CSS primitives and common pitfalls.",
-    searchKeywords: "glossary encyclopedia terminology neumorphism swiss brutalism liquid glass skeuomorphism aurora virtualization split pane radial menu container queries popover wcag contrast otp",
-    primitives: ["102 Terms", "11 Domains", "Pitfalls & CSS Primitives"],
+      "Searchable knowledge base of 132 UI aesthetics, components, buttons, cards, sliders, options, animations, layout systems, forms, enterprise tables, Web APIs, and accessibility guardrails—including CSS primitives and common pitfalls.",
+    searchKeywords: "glossary encyclopedia terminology buttons cards animations sliders options drawers combobox radio cards split button",
+    primitives: ["132 Terms", "11 Domains", "Pitfalls & CSS Primitives"],
     pitfalls: "Treating visual patterns purely as decoration without checking keyboard navigation, contrast ratios, and reduced-motion fallbacks.",
     whenToUse:
       "Use as a design-system reference when scoping new features, reviewing UI PRs, or aligning terminology across product and frontend teams.",
@@ -44,7 +44,7 @@ const PATTERNS = [
 
       const filterInput = el("input", "inline-input");
       filterInput.type = "text";
-      filterInput.placeholder = "Filter 102 terms by name, CSS primitive, or pitfall...";
+      filterInput.placeholder = "Filter 132 terms by name, CSS primitive, or pitfall...";
       filterInput.setAttribute("aria-label", "Filter glossary terms");
 
       const controls = el("div", "glossary-controls");
@@ -1780,6 +1780,631 @@ const PATTERNS = [
 
       apply();
       wrap.append(row, sample);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "buttons-actions-kit",
+    category: "Buttons & Actions",
+    title: "Buttons, Split Actions, Spinners, Switches & Copy Morph",
+    summary:
+      "Complete action-control showcase: Primary, Secondary, Soft, Ghost, Destructive, Icon-Only, Split Action Dropdown, Loading Spinner Button (aria-busy), Copy-to-Clipboard Morph, Switch (role=\"switch\"), and Star Rating.",
+    searchKeywords: "buttons primary secondary ghost destructive split button spinner loading switch copy morph icon button rating",
+    primitives: ["role=\"switch\"", "aria-busy", "split-btn-group", "aria-label"],
+    pitfalls: "Rendering multiple Primary CTAs side-by-side or shrinking button width when swapping text for a loading spinner.",
+    whenToUse:
+      "Standardizing interactive actions, toolbars, settings toggles, and async submission controls.",
+    accessibility:
+      "Provide aria-label on icon-only buttons, aria-checked on role=\"switch\", and aria-busy=\"true\" while loading.",
+    references: [
+      { label: "ARIA Switch Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/switch/" },
+      { label: "ARIA Menu Button Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/" },
+    ],
+    code: {
+      html: `<button class="demo-btn">Primary</button>\n<button role="switch" aria-checked="false" class="switch-btn">...</button>`,
+      css: `.split-btn-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }\n.switch-btn[aria-checked="true"] .switch-thumb { transform: translateX(20px); }`,
+      js: `sw.addEventListener("click", () => sw.setAttribute("aria-checked", String(next)));`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const status = el("p", "pattern-summary", "Interact with any button variant, split menu, spinner, switch, or rating.");
+
+      // Row 1: Button Variants
+      const variants = el("div", "demo-row");
+      const pBtn = el("button", "demo-btn", "Primary CTA");
+      pBtn.type = "button";
+      const sBtn = el("button", "demo-btn secondary", "Secondary");
+      sBtn.type = "button";
+      const softBtn = el("button", "demo-btn btn-soft", "Soft Tinted");
+      softBtn.type = "button";
+      const gBtn = el("button", "demo-btn btn-ghost", "Ghost");
+      gBtn.type = "button";
+      const dBtn = el("button", "demo-btn btn-danger", "Destructive");
+      dBtn.type = "button";
+      const iconBtn = el("button", "demo-btn secondary btn-icon", "+");
+      iconBtn.type = "button";
+      iconBtn.setAttribute("aria-label", "Add new item");
+      [pBtn, sBtn, softBtn, gBtn, dBtn, iconBtn].forEach((b) => {
+        b.addEventListener("click", () => { status.textContent = `Clicked: ${b.getAttribute("aria-label") || b.textContent}`; });
+      });
+      variants.append(pBtn, sBtn, softBtn, gBtn, dBtn, iconBtn);
+
+      // Row 2: Split Action, Loading Spinner, Copy Morph
+      const interactiveRow = el("div", "demo-row");
+      const splitWrap = el("div", "split-btn-group");
+      const splitMain = el("button", "demo-btn split-btn-main", "Deploy");
+      splitMain.type = "button";
+      const splitCaret = el("button", "demo-btn split-btn-caret", "▾");
+      splitCaret.type = "button";
+      splitCaret.setAttribute("aria-expanded", "false");
+      splitCaret.setAttribute("aria-label", "More deploy options");
+      const splitMenu = el("div", "menu-surface");
+      splitMenu.hidden = true;
+      ["Deploy to Staging", "Schedule Release", "Dry-Run Preview"].forEach((opt) => {
+        const mi = el("button", "menu-item", opt);
+        mi.type = "button";
+        mi.addEventListener("click", () => {
+          splitMenu.hidden = true;
+          splitCaret.setAttribute("aria-expanded", "false");
+          status.textContent = `Split action selected: ${opt}`;
+        });
+        splitMenu.appendChild(mi);
+      });
+      splitMain.addEventListener("click", () => { status.textContent = "Executed primary split action: Deploy"; });
+      splitCaret.addEventListener("click", () => {
+        const open = splitMenu.hidden;
+        splitMenu.hidden = !open;
+        splitCaret.setAttribute("aria-expanded", String(open));
+      });
+      splitWrap.append(splitMain, splitCaret, splitMenu);
+
+      const loadBtn = el("button", "demo-btn secondary", "Run Verification");
+      loadBtn.type = "button";
+      loadBtn.addEventListener("click", () => {
+        loadBtn.disabled = true;
+        loadBtn.setAttribute("aria-busy", "true");
+        loadBtn.replaceChildren(el("span", "spinner-dot"), document.createTextNode("Verifying..."));
+        setTimeout(() => {
+          loadBtn.disabled = false;
+          loadBtn.removeAttribute("aria-busy");
+          loadBtn.textContent = "Run Verification";
+          status.textContent = "Verification complete (spinner unlocked).";
+        }, 1000);
+      });
+
+      const copyBtn = el("button", "demo-btn secondary", "Copy Snippet");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", () => {
+        copyBtn.textContent = "✓ Copied";
+        status.textContent = "Copied token snippet to clipboard.";
+        setTimeout(() => { copyBtn.textContent = "Copy Snippet"; }, 1200);
+      });
+      interactiveRow.append(splitWrap, loadBtn, copyBtn);
+
+      // Row 3: Switch + Rating Stars
+      const controlsRow = el("div", "demo-row");
+      const sw = el("button", "switch-btn");
+      sw.type = "button";
+      sw.setAttribute("role", "switch");
+      sw.setAttribute("aria-checked", "true");
+      const track = el("span", "switch-track");
+      track.appendChild(el("span", "switch-thumb"));
+      const swLabel = el("span", "", "Auto-Save: On");
+      sw.append(track, swLabel);
+      sw.addEventListener("click", () => {
+        const next = sw.getAttribute("aria-checked") !== "true";
+        sw.setAttribute("aria-checked", String(next));
+        swLabel.textContent = `Auto-Save: ${next ? "On" : "Off"}`;
+      });
+
+      let rating = 4;
+      const starGroup = el("div", "demo-row");
+      starGroup.setAttribute("role", "radiogroup");
+      starGroup.setAttribute("aria-label", "Rate pattern");
+      function drawStars() {
+        starGroup.replaceChildren();
+        for (let i = 1; i <= 5; i++) {
+          const st = el("button", "copy-btn", i <= rating ? "★" : "☆");
+          st.type = "button";
+          st.setAttribute("role", "radio");
+          st.setAttribute("aria-checked", String(i === rating));
+          st.setAttribute("aria-label", `${i} stars`);
+          st.addEventListener("click", () => {
+            rating = i;
+            drawStars();
+            status.textContent = `Rated ${i}/5 stars.`;
+          });
+          starGroup.appendChild(st);
+        }
+      }
+      drawStars();
+      controlsRow.append(sw, starGroup);
+
+      wrap.append(variants, interactiveRow, controlsRow, status);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "cards-badges-avatars",
+    category: "Cards & Surfaces",
+    title: "Cards, Pricing Tiers, Avatar Stacks, Badges & Callouts",
+    summary:
+      "Demonstrates Media Cards with scrim overlays, Featured Pricing Tier cards, overlapping Avatar Presence Stacks, pulsing Status Pills, and persistent Callout Banners.",
+    searchKeywords: "cards pricing card media overlay badge avatar stack presence status dot callout banner alert",
+    primitives: ["aspect-ratio", "gradient scrim", "negative margin stack", "@keyframes ping"],
+    pitfalls: "Placing white text over bright imagery without a dark scrim or relying on status dots without text labels.",
+    whenToUse:
+      "SaaS pricing matrices, team collaboration bars, content feeds, and contextual warning banners.",
+    accessibility:
+      "Pair status dot colors with explicit text labels (Live, Beta) and supply meaningful alt/labels for avatar stacks.",
+    references: [
+      { label: "MDN: CSS aspect-ratio", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" },
+    ],
+    code: {
+      html: `<div class="avatar-stack"><span class="avatar-chip">AB</span><span class="avatar-chip">+4</span></div>`,
+      css: `.avatar-chip { margin-left: -8px; border: 2px solid var(--bg-elevated); }\n.status-dot::after { animation: ping-wave 1.8s ease-out infinite; }`,
+      js: `// Pure HTML + CSS layout components.`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const statusRow = el("div", "demo-row");
+      const pill = el("span", "status-pill");
+      pill.append(el("span", "status-dot"), el("span", "", "Edge Cluster Operational"));
+      const beta = el("span", "pattern-category", "v2.4 · 99+ Events");
+      const avatars = el("div", "avatar-stack");
+      ["AL", "BK", "CM", "+4"].forEach((init) => avatars.appendChild(el("span", "avatar-chip", init)));
+      statusRow.append(pill, beta, avatars);
+
+      const grid = el("div", "cards-showcase-grid");
+      const media = el("article", "media-card");
+      const hero = el("div", "media-hero");
+      hero.append(el("strong", "", "Media Overlay Card"), el("span", "status-pill", "Featured"));
+      const mediaBody = el("div", "split-col");
+      mediaBody.append(el("strong", "", "Scrim Contrast Protection"), el("p", "pattern-summary", "Bottom dark scrim keeps overlay titles legible across any image."));
+      media.append(hero, mediaBody);
+
+      const pricing = el("article", "pricing-card");
+      pricing.append(
+        el("span", "pattern-category", "Most Popular"),
+        el("strong", "", "Pro Workspace — $29/mo"),
+        el("p", "pattern-summary", "Unlimited collaborators, custom domains, and audit logs."),
+        el("button", "demo-btn", "Choose Pro")
+      );
+      grid.append(media, pricing);
+
+      const callout = el("div", "callout-banner");
+      callout.append(el("strong", "", "Persistent Callout Alert: "), el("span", "", "Use inline callouts for important warnings that should not auto-dismiss like toasts."));
+
+      wrap.append(statusRow, grid, callout);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "animations-effects-gallery",
+    category: "Physics & Motion",
+    title: "Animations & Visual Effects Gallery (Flip, Shake, Glow, Typewriter)",
+    summary:
+      "Interactive playground of essential UI animations: 3D Card Flip (rotateY 180deg), Error Shake feedback, Gradient Border Glow, Floating Levitation, and Stepped Typewriter Caret.",
+    searchKeywords: "animations effects flip card shake error gradient border shimmer glow typewriter caret levitate",
+    primitives: ["rotateY(180deg)", "backface-visibility: hidden", "@keyframes shake", "steps() caret"],
+    pitfalls: "Leaving hidden back-face buttons focusable or running heavy infinite glow animations on low-power devices.",
+    whenToUse:
+      "Flashcards/details reveal (flip), invalid input alerts (shake), AI/Pro highlights (gradient border), and streaming previews.",
+    accessibility:
+      "All effects automatically yield when Motion: Reduced is toggled or prefers-reduced-motion: reduce is active.",
+    references: [
+      { label: "MDN: backface-visibility", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/backface-visibility" },
+      { label: "MDN: @keyframes", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes" },
+    ],
+    code: {
+      html: `<div class="flip-scene"><button class="flip-card-inner">...</button></div>`,
+      css: `.flip-card-inner.flipped { transform: rotateY(180deg); }\n.flip-face { backface-visibility: hidden; }`,
+      js: `card.classList.toggle("flipped");`,
+    },
+    renderDemo(root) {
+      const grid = el("div", "fx-grid");
+
+      // 1. 3D Card Flip
+      const t1 = el("div", "fx-tile");
+      const scene = el("div", "flip-scene");
+      const flipBtn = el("button", "flip-card-inner");
+      flipBtn.type = "button";
+      const front = el("div", "flip-face", "Front — Click to Flip");
+      const back = el("div", "flip-face back", "Back — Secret Spec Revealed!");
+      flipBtn.append(front, back);
+      flipBtn.addEventListener("click", () => flipBtn.classList.toggle("flipped"));
+      scene.appendChild(flipBtn);
+      t1.append(el("strong", "", "3D Card Flip"), scene);
+
+      // 2. Error Shake
+      const t2 = el("div", "fx-tile");
+      const shakeBtn = el("button", "demo-btn secondary", "Trigger Error Shake");
+      shakeBtn.type = "button";
+      shakeBtn.addEventListener("click", () => {
+        t2.classList.remove("is-shaking");
+        void t2.offsetWidth;
+        t2.classList.add("is-shaking");
+      });
+      t2.append(el("strong", "", "Error Shake"), el("small", "", "340ms horizontal oscillation"), shakeBtn);
+
+      // 3. Gradient Border Glow & Levitate
+      const t3 = el("div", "fx-tile");
+      const gWrap = el("div", "gradient-border-box fx-levitate");
+      const gIn = el("div", "gradient-border-inner");
+      gIn.append(el("strong", "", "Gradient Border"), el("p", "pattern-summary", "Floating + luminous 2px trim"));
+      gWrap.appendChild(gIn);
+      t3.appendChild(gWrap);
+
+      // 4. Typewriter Caret
+      const t4 = el("div", "fx-tile");
+      const tw = el("span", "fx-typewriter", "streaming_tokens_ready");
+      t4.append(el("strong", "", "Typewriter Caret"), tw, el("small", "", "Stepped cursor blink"));
+
+      grid.append(t1, t2, t3, t4);
+      root.appendChild(grid);
+    },
+  },
+  {
+    id: "sliders-carousels-gallery",
+    category: "Forms & Validation",
+    title: "Sliders, Dual-Range Price Band, Stepper Counter & Controlled Carousel",
+    summary:
+      "Demonstrates single-handle & dual-handle range sliders with clamped min/max bounds, a -/+ numeric stepper counter, and an accessible slide carousel with arrows, dots, and Pause toggle.",
+    searchKeywords: "sliders range dual handle carousel slides arrows dots pause stepper counter",
+    primitives: ["<input type=\"range\">", "aria-roledescription=\"carousel\"", "tabular-nums"],
+    pitfalls: "Auto-playing slide carousels with no Pause button or letting dual-range handles cross past each other.",
+    whenToUse:
+      "Price/budget filters, zoom/volume sliders, quantity steppers, and multi-slide feature tours.",
+    accessibility:
+      "Provide explicit Pause/Play for any auto-advancing carousel (WCAG 2.2.2) and disable stepper buttons at min/max bounds.",
+    references: [
+      { label: "ARIA Carousel Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/" },
+    ],
+    code: {
+      html: `<input type="range" min="0" max="500" />`,
+      css: `.dot-btn[aria-current="true"] { width: 24px; border-radius: 999px; background: var(--accent); }`,
+      js: `minVal = Math.min(Number(minRange.value), maxVal - 20);`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+
+      // 1. Dual Range + Stepper
+      const rangeBox = el("div", "dual-range-box");
+      let minP = 80;
+      let maxP = 340;
+      const rangeReadout = el("strong", "", `Price Range: $${minP} — $${maxP}`);
+      const rMin = el("input");
+      rMin.type = "range"; rMin.min = "0"; rMin.max = "500"; rMin.value = String(minP); rMin.setAttribute("aria-label", "Minimum price");
+      const rMax = el("input");
+      rMax.type = "range"; rMax.min = "0"; rMax.max = "500"; rMax.value = String(maxP); rMax.setAttribute("aria-label", "Maximum price");
+      rMin.addEventListener("input", () => {
+        minP = Math.min(Number(rMin.value), maxP - 20);
+        rMin.value = String(minP);
+        rangeReadout.textContent = `Price Range: $${minP} — $${maxP}`;
+      });
+      rMax.addEventListener("input", () => {
+        maxP = Math.max(Number(rMax.value), minP + 20);
+        rMax.value = String(maxP);
+        rangeReadout.textContent = `Price Range: $${minP} — $${maxP}`;
+      });
+
+      let qty = 2;
+      const stepRow = el("div", "demo-row");
+      const dec = el("button", "copy-btn", "−");
+      dec.type = "button";
+      const qtyTxt = el("strong", "", `Seats: ${qty}`);
+      const inc = el("button", "copy-btn", "+");
+      inc.type = "button";
+      function syncQty() {
+        qtyTxt.textContent = `Seats: ${qty}`;
+        dec.disabled = qty <= 1;
+        inc.disabled = qty >= 10;
+      }
+      dec.addEventListener("click", () => { if (qty > 1) { qty--; syncQty(); } });
+      inc.addEventListener("click", () => { if (qty < 10) { qty++; syncQty(); } });
+      syncQty();
+      stepRow.append(el("span", "", "Numeric Stepper:"), dec, qtyTxt, inc);
+      rangeBox.append(rangeReadout, rMin, rMax, stepRow);
+
+      // 2. Controlled Slide Carousel
+      const slides = [
+        ["Slide 1 / 3 — Semantic Tokens", "Switch 12 aesthetics cleanly with zero hardcoded hex colors."],
+        ["Slide 2 / 3 — Zero-Build Architecture", "Ships plain HTML, CSS, and JS with instant static hosting."],
+        ["Slide 3 / 3 — Keyboard & Screen-Reader Safe", "Includes Pause toggle, dot indicators, and Prev/Next buttons."],
+      ];
+      let slideIdx = 0;
+      let paused = true;
+      const cBox = el("section", "carousel-box");
+      cBox.setAttribute("aria-roledescription", "carousel");
+      const view = el("div", "carousel-slide-view");
+      const controls = el("div", "demo-row");
+      const prev = el("button", "copy-btn", "Prev");
+      prev.type = "button";
+      const next = el("button", "copy-btn", "Next");
+      next.type = "button";
+      const pauseBtn = el("button", "copy-btn", "Auto-Play: Off");
+      pauseBtn.type = "button";
+      const dots = el("div", "carousel-dots");
+
+      function drawSlide() {
+        view.replaceChildren(el("strong", "", slides[slideIdx][0]), el("p", "pattern-summary", slides[slideIdx][1]));
+        dots.replaceChildren();
+        slides.forEach((_, idx) => {
+          const d = el("button", "dot-btn");
+          d.type = "button";
+          d.setAttribute("aria-label", `Show slide ${idx + 1}`);
+          if (idx === slideIdx) d.setAttribute("aria-current", "true");
+          d.addEventListener("click", () => { slideIdx = idx; drawSlide(); });
+          dots.appendChild(d);
+        });
+      }
+
+      prev.addEventListener("click", () => { slideIdx = (slideIdx - 1 + slides.length) % slides.length; drawSlide(); });
+      next.addEventListener("click", () => { slideIdx = (slideIdx + 1) % slides.length; drawSlide(); });
+      let timer = null;
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Auto-Play: Off" : "Auto-Play: On";
+        clearInterval(timer);
+        if (!paused) {
+          timer = setInterval(() => {
+            if (!cBox.isConnected) { clearInterval(timer); return; }
+            slideIdx = (slideIdx + 1) % slides.length;
+            drawSlide();
+          }, 2600);
+        }
+      });
+
+      controls.append(prev, dots, next, pauseBtn);
+      drawSlide();
+      cBox.append(view, controls);
+
+      wrap.append(rangeBox, cBox);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "options-menus-selectors",
+    category: "Forms & Validation",
+    title: "Options Kit: Radio Cards, Indeterminate Tree, Combobox & Tag Chips",
+    summary:
+      "Showcases rich selection patterns: Radio Option Tiles (:has(:checked)), Indeterminate \"Select All\" Checkbox group, Searchable Combobox filter, Removable Tag Chips, and Grouped Action Menu.",
+    searchKeywords: "options radio cards indeterminate checkbox combobox autocomplete tags chips dropdown menu",
+    primitives: [":has(input:checked)", "input.indeterminate = true", "role=\"combobox\"", "removable chips"],
+    pitfalls: "Failing to sync parent indeterminate checkbox state or forgetting accessible labels on tag remove buttons.",
+    whenToUse:
+      "Plan selectors, permission matrices, multi-tag filters, and searchable country/timezone pickers.",
+    accessibility:
+      "Back Radio Card Tiles with real <input type=\"radio\"> elements so keyboard Arrow navigation works natively.",
+    references: [
+      { label: "ARIA Combobox Pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" },
+    ],
+    code: {
+      html: `<label class="radio-tile"><input type="radio" name="tier" /> Pro</label>`,
+      css: `.radio-tile:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }`,
+      js: `parentChk.indeterminate = someChecked && !allChecked;`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+
+      // 1. Radio Card Group
+      const radioGrid = el("div", "radio-card-grid");
+      ["Starter (Free)", "Team ($19/mo)", "Enterprise (Custom)"].forEach((plan, idx) => {
+        const lbl = el("label", "radio-tile");
+        const r = el("input");
+        r.type = "radio"; r.name = "atlas-plan-radio"; r.checked = idx === 1;
+        lbl.append(r, el("strong", "", plan), el("small", "", "Arrow keys switch selection"));
+        radioGrid.appendChild(lbl);
+      });
+
+      // 2. Indeterminate Checkbox Group
+      const chkBox = el("div", "spec-card");
+      const parentLbl = el("label", "demo-row");
+      const parentChk = el("input");
+      parentChk.type = "checkbox";
+      parentLbl.append(parentChk, el("strong", "", "All Permissions (Indeterminate Parent)"));
+      const childChks = [];
+      const childList = el("div", "demo-row");
+      ["Read", "Write", "Deploy"].forEach((perm, i) => {
+        const cl = el("label", "demo-row");
+        const c = el("input");
+        c.type = "checkbox";
+        c.checked = i < 2;
+        c.addEventListener("change", syncParent);
+        childChks.push(c);
+        cl.append(c, el("span", "", perm));
+        childList.appendChild(cl);
+      });
+      function syncParent() {
+        const count = childChks.filter((c) => c.checked).length;
+        parentChk.checked = count === childChks.length;
+        parentChk.indeterminate = count > 0 && count < childChks.length;
+      }
+      parentChk.addEventListener("change", () => {
+        childChks.forEach((c) => { c.checked = parentChk.checked; });
+        syncParent();
+      });
+      syncParent();
+      chkBox.append(parentLbl, childList);
+
+      // 3. Searchable Combobox
+      const comboWrap = el("div", "spec-card");
+      const regions = ["us-east-1 (Virginia)", "eu-west-1 (Dublin)", "ap-south-1 (Mumbai)", "ap-northeast-1 (Tokyo)", "eu-central-1 (Frankfurt)"];
+      const comboInput = el("input", "inline-input");
+      comboInput.type = "text";
+      comboInput.setAttribute("role", "combobox");
+      comboInput.setAttribute("aria-expanded", "false");
+      comboInput.setAttribute("aria-autocomplete", "list");
+      comboInput.placeholder = "Search deployment region (combobox)...";
+      const comboList = el("div", "cmd-list");
+      comboList.setAttribute("role", "listbox");
+      comboList.hidden = true;
+      const comboStatus = el("small", "", "Selected region: none");
+
+      function drawCombo() {
+        comboList.replaceChildren();
+        const q = comboInput.value.trim().toLowerCase();
+        const matches = regions.filter((r) => !q || r.toLowerCase().includes(q));
+        matches.forEach((reg) => {
+          const opt = el("button", "cmd-item", reg);
+          opt.type = "button";
+          opt.setAttribute("role", "option");
+          opt.addEventListener("click", () => {
+            comboInput.value = reg;
+            comboStatus.textContent = `Selected region: ${reg}`;
+            comboList.hidden = true;
+            comboInput.setAttribute("aria-expanded", "false");
+          });
+          comboList.appendChild(opt);
+        });
+      }
+      comboInput.addEventListener("focus", () => {
+        drawCombo();
+        comboList.hidden = false;
+        comboInput.setAttribute("aria-expanded", "true");
+      });
+      comboInput.addEventListener("input", () => {
+        drawCombo();
+        comboList.hidden = false;
+        comboInput.setAttribute("aria-expanded", "true");
+      });
+      comboWrap.append(el("strong", "", "Searchable Combobox"), comboInput, comboList, comboStatus);
+
+      // 4. Tag / Chip Multi-Select
+      const tags = ["CSS Grid", "Motion", "A11y"];
+      const tagBox = el("div", "tag-input-box");
+      const tagInput = el("input", "cmd-input");
+      tagInput.type = "text";
+      tagInput.placeholder = "Add tag + Enter...";
+      tagInput.style.minWidth = "130px";
+
+      function drawTags() {
+        tagBox.replaceChildren();
+        tags.forEach((t, idx) => {
+          const chip = el("span", "tag-chip", t);
+          const rm = el("button", "copy-btn", "×");
+          rm.type = "button";
+          rm.setAttribute("aria-label", `Remove ${t}`);
+          rm.addEventListener("click", () => { tags.splice(idx, 1); drawTags(); });
+          chip.appendChild(rm);
+          tagBox.appendChild(chip);
+        });
+        tagBox.appendChild(tagInput);
+      }
+      tagInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && tagInput.value.trim()) {
+          e.preventDefault();
+          const v = tagInput.value.trim();
+          if (!tags.includes(v)) tags.push(v);
+          tagInput.value = "";
+          drawTags();
+        } else if (e.key === "Backspace" && !tagInput.value && tags.length) {
+          tags.pop();
+          drawTags();
+        }
+      });
+      drawTags();
+
+      wrap.append(radioGrid, chkBox, comboWrap, tagBox);
+      root.appendChild(wrap);
+    },
+  },
+  {
+    id: "drawers-sheets-modals",
+    category: "Layout & Navigation",
+    title: "Slide-Over Drawers, Mobile Bottom Sheets & Destructive Confirmations",
+    summary:
+      "Demonstrates three specialized overlay patterns built on native <dialog>.showModal(): a right-edge Slide-Over Drawer, a thumb-friendly Bottom Sheet, and a two-step Type-to-Confirm Destructive Modal.",
+    searchKeywords: "drawer slide over bottom sheet confirmation modal destructive type to confirm dialog",
+    primitives: ["<dialog>.showModal()", "::backdrop", "type-to-confirm safety"],
+    pitfalls: "Using ambiguous \"OK / Cancel\" buttons on irreversible deletes or missing Escape close handlers.",
+    whenToUse:
+      "Shopping carts & filter drawers (slide-over), mobile action sheets (bottom sheet), and irreversible account/repo deletions.",
+    accessibility:
+      "Use descriptive action verbs (\"Delete Workspace\") and always include a clearly labelled Cancel button.",
+    references: [
+      { label: "MDN: HTML <dialog> element", url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" },
+    ],
+    code: {
+      html: `<dialog class="drawer-dialog">...</dialog>\n<dialog class="sheet-dialog"><div class="sheet-grabber"></div>...</dialog>`,
+      css: `.drawer-dialog { margin: 0 0 0 auto; height: 100vh; }\n.sheet-dialog { margin: auto auto 0 auto; border-radius: 24px 24px 0 0; }`,
+      js: `confirmBtn.disabled = input.value !== "DELETE";`,
+    },
+    renderDemo(root) {
+      const wrap = el("div", "demo-stack");
+      const status = el("p", "pattern-summary", "Open any overlay pattern below (press Escape or Close to dismiss).");
+      const row = el("div", "demo-row");
+
+      // 1. Slide-Over Drawer
+      const drawer = el("dialog", "drawer-dialog");
+      const closeDrawer = el("button", "demo-btn secondary", "Close Drawer");
+      closeDrawer.type = "button";
+      closeDrawer.addEventListener("click", () => drawer.close());
+      drawer.append(
+        el("h3", "", "Filter & Inspector Drawer"),
+        el("p", "pattern-summary", "Anchored to the right viewport edge with native top-layer focus trapping."),
+        closeDrawer
+      );
+      const openDrawerBtn = el("button", "demo-btn", "Open Slide-Over Drawer");
+      openDrawerBtn.type = "button";
+      openDrawerBtn.addEventListener("click", () => drawer.showModal());
+
+      // 2. Mobile Bottom Sheet
+      const sheet = el("dialog", "sheet-dialog");
+      const closeSheet = el("button", "demo-btn secondary", "Done");
+      closeSheet.type = "button";
+      closeSheet.addEventListener("click", () => sheet.close());
+      sheet.append(
+        el("div", "sheet-grabber"),
+        el("h3", "", "Mobile Action Bottom Sheet"),
+        el("p", "pattern-summary", "Docked to the bottom thumb zone for ergonomic one-handed mobile actions."),
+        closeSheet
+      );
+      const openSheetBtn = el("button", "demo-btn secondary", "Open Bottom Sheet");
+      openSheetBtn.type = "button";
+      openSheetBtn.addEventListener("click", () => sheet.showModal());
+
+      // 3. Destructive Type-to-Confirm Modal
+      const confirmDlg = el("dialog", "atlas-dialog");
+      const dlgInner = el("div", "split-col");
+      const typeBox = el("input", "inline-input");
+      typeBox.type = "text";
+      typeBox.placeholder = "Type DELETE to unlock";
+      const execDelete = el("button", "demo-btn btn-danger", "Delete Workspace");
+      execDelete.type = "button";
+      execDelete.disabled = true;
+      const cancelDel = el("button", "demo-btn secondary", "Cancel");
+      cancelDel.type = "button";
+
+      typeBox.addEventListener("input", () => {
+        execDelete.disabled = typeBox.value.trim() !== "DELETE";
+      });
+      execDelete.addEventListener("click", () => {
+        confirmDlg.close();
+        status.textContent = "Confirmed destructive action (simulated safely).";
+      });
+      cancelDel.addEventListener("click", () => confirmDlg.close());
+      const btnRow = el("div", "demo-row");
+      btnRow.append(cancelDel, execDelete);
+      dlgInner.append(
+        el("h3", "", "Delete Workspace?"),
+        el("p", "pattern-summary", "This action cannot be undone. Type DELETE below to confirm."),
+        typeBox,
+        btnRow
+      );
+      confirmDlg.appendChild(dlgInner);
+
+      const openDelBtn = el("button", "demo-btn btn-danger", "Destructive Confirmation");
+      openDelBtn.type = "button";
+      openDelBtn.addEventListener("click", () => {
+        typeBox.value = "";
+        execDelete.disabled = true;
+        confirmDlg.showModal();
+        typeBox.focus();
+      });
+
+      row.append(openDrawerBtn, openSheetBtn, openDelBtn);
+      wrap.append(row, status, drawer, sheet, confirmDlg);
       root.appendChild(wrap);
     },
   },

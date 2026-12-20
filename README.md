@@ -2,7 +2,7 @@
 
 A **zero-build**, interactive **UI Engineering, Aesthetics & Motion Knowledge Base** built with pure HTML, modular CSS (design tokens, `@container` queries, `linear()` springs, scroll-driven animations, masks, 3D transforms, glassmorphism, liquid glass, neumorphism, claymorphism, swiss grid, neo-brutalism, skeuomorphism, aurora mesh, terminal CRT), and lightweight vanilla scripts (`file://` and HTTPS compatible).
 
-Designed as a comprehensive frontend encyclopedia so engineers and designers can browse **102 UI/UX terminologies** across **11 domains** (each with CSS/API primitives and common pitfalls), preview **24 live interactive recipes** across **12 global aesthetic themes**, test **motion & viewport modes**, and copy framework-agnostic code directly into any stack.
+Designed as a comprehensive frontend encyclopedia so engineers and designers can browse **132 UI/UX terminologies** across **11 domains** (each with CSS/API primitives and common pitfalls), preview **30 live interactive recipes** across **12 global aesthetic themes**, test **motion & viewport modes**, and copy framework-agnostic code directly into any stack.
 
 ---
 
@@ -17,12 +17,10 @@ Designed as a comprehensive frontend encyclopedia so engineers and designers can
 
 ## Knowledge Base & Cookbook Categories
 
-1. **Encyclopedia:** Searchable **102-Term UI Engineering & Motion Glossary** spanning 11 categories (*Visual Aesthetics, Color & Typography, Physics & Motion, Scroll & Spatial Web, Layout & Responsive, Navigation & IA, Forms & Validation, Data & Enterprise UX, Performance & Resilience, Modern Web APIs, Accessibility & Ergonomics*).
-2. **Aesthetics & Themes:** 10-Style Interactive Aesthetic Matrix + **WCAG 2.1 Color Contrast Calculator & Semantic Token Lab**.
-3. **Physics & Motion:** Rubber-Band Overscroll (exponential damping), Magnetic CTA Pull & `linear()` Spring Easing.
-4. **Layout, Navigation & Responsive:** **CSS `@container` Queries Lab**, Bento Grid & Spotlight, Resizable Split Pane & Inline Editing, Radial Context Menu (Fitts's Law), Command Palette (`Cmd/Ctrl+K`), Infinite Marquee & Scroll-Snap, **Breadcrumbs & Mobile Bottom Tab Bar**.
-5. **Forms, Validation & Data UX:** **Multi-Step Form Wizard + Blur Validation + Paste-Ready 6-Digit OTP**, **File Dropzone & Determinate Progress**, **Sortable/Filterable Enterprise Data Table**, **KPI Sparklines & Activity Heatmap**, List Virtualization (10k rows) + Drag/Keyboard Reorder + Empty State.
-6. **Modern Web APIs, Surfaces & Typography:** **Native HTML Popover API & Hover-Intent Tooltip**, Scroll-Linked Hairline + Sticky Track + View Transitions API, Glassmorphism & 3D Tilt, **Text Clamping (`line-clamp`) & `65ch` Measure**, Fluid `clamp()` Type + Segmented Controls + Progressive Disclosure.
+1. **Encyclopedia:** Searchable **132-Term UI Engineering & Motion Glossary** spanning 11 categories (*Visual Aesthetics, Color & Typography, Physics & Motion, Scroll & Spatial Web, Layout & Responsive, Navigation & IA, Forms & Validation, Data & Enterprise UX, Performance & Resilience, Modern Web APIs, Accessibility & Ergonomics*).
+2. **Buttons, Cards, Animations & Overlays:** Primary/Secondary/Soft/Ghost/Destructive/Split/Spinner/Switch/Rating Buttons, Pricing & Media Cards, Avatar Stacks, Status Beacons, 3D Card Flip, Error Shake, Gradient Borders, Typewriter Caret, Slide-Over Drawers, Mobile Bottom Sheets & Destructive Confirmations.
+3. **Sliders, Options & Navigation:** Single/Dual-Handle Price Sliders, Stepper Counters, Controlled Carousels, Radio Option Tiles, Indeterminate Checkbox Trees, Removable Tag Chips, Command Palette (`Cmd/Ctrl+K`), Breadcrumbs & Mobile Bottom Tab Bar.
+4. **Aesthetics, Responsive & Data UX:** 10-Style Interactive Aesthetic Matrix, **WCAG 2.1 Contrast Lab**, **CSS `@container` Queries Lab**, Bento Grid & Spotlight, Resizable Split Pane & Inline Edit, **Enterprise Data Table**, **KPI Sparklines & Heatmap**, List Virtualization (10k rows), and Multi-Step Wizard + OTP + Dropzone.
 
 ---
 
