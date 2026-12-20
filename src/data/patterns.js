@@ -3,7 +3,8 @@
  * Every demo renderer constructs DOM safely without innerHTML.
  */
 
-function el(tag, className, text) {
+(function () {
+  function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
@@ -70,7 +71,7 @@ const GLOSSARY_ENTRIES = [
   { term: "ARIA Live Regions & Focus Rings", group: "Typography & A11y", target: "toast-optimistic-ui", desc: "Announcing async updates via aria-live=\"polite\" and preserving clear keyboard focus." },
 ];
 
-export const PATTERNS = [
+const PATTERNS = [
   {
     id: "ui-glossary",
     category: "Encyclopedia",
@@ -424,14 +425,20 @@ export const PATTERNS = [
           input.focus();
           input.select();
 
+          let settled = false;
           const commit = () => {
+            if (settled) return;
+            settled = true;
             const next = input.value.trim();
             if (next) current.title = next;
             draw();
           };
           input.addEventListener("keydown", (e) => {
             if (e.key === "Enter") commit();
-            if (e.key === "Escape") draw();
+            if (e.key === "Escape") {
+              settled = true;
+              draw();
+            }
           });
           input.addEventListener("blur", commit);
         });
@@ -669,7 +676,7 @@ export const PATTERNS = [
       const dialog = el("dialog", "atlas-dialog");
       const head = el("div", "cmd-head");
       const input = el("input", "cmd-input");
-      input.type = "search";
+      input.type = "text";
       input.placeholder = "Search commands or themes...";
       head.append(input, el("span", "kbd-chip", "ESC"));
 
@@ -718,6 +725,9 @@ export const PATTERNS = [
         } else if (e.key === "Enter") {
           e.preventDefault();
           runItem(matched[activeIdx]);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          dialog.close();
         }
       });
 
@@ -1092,3 +1102,7 @@ export const PATTERNS = [
     },
   },
 ];
+
+window.UIAtlas = window.UIAtlas || {};
+window.UIAtlas.PATTERNS = PATTERNS;
+})();

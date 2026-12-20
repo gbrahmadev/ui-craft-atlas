@@ -163,6 +163,11 @@ body {
   box-shadow: var(--shadow-card);
 }
 
+.theme-select option {
+  background: var(--bg-subtle);
+  color: var(--text);
+}
+
 .mode-pill {
   padding: 6px 12px;
   border-radius: var(--pill);
@@ -285,6 +290,11 @@ html[data-viewport="mobile"] .preview-frame {
   font: inherit;
   font-size: 0.75rem;
   cursor: pointer;
+}
+
+.copy-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .code-panel pre {

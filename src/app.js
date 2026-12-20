@@ -1,6 +1,7 @@
-import { PATTERNS } from "./data/patterns.js";
+(function () {
+  const { PATTERNS } = window.UIAtlas;
 
-const state = {
+  const state = {
   activeId: PATTERNS[0].id,
   activeTab: "preview",
   codeLang: "html",
@@ -33,6 +34,7 @@ function navigateToPattern(id) {
   state.activeTab = "preview";
   renderSidebar();
   renderPattern();
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function getFilteredPatterns() {
@@ -201,5 +203,6 @@ searchInput.addEventListener("input", () => {
   renderSidebar();
 });
 
-renderSidebar();
-renderPattern();
+  renderSidebar();
+  renderPattern();
+})();

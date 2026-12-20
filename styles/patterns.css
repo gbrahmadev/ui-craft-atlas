@@ -16,7 +16,7 @@
   border-radius: var(--pill);
   border: var(--border-width) solid transparent;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg, #ffffff);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -30,14 +30,14 @@
 }
 
 .demo-btn.secondary {
-  background: var(--bg-elevated);
+  background: var(--bg-subtle);
   color: var(--text);
   border-color: var(--border);
 }
 
 .demo-btn[aria-pressed="true"] {
   background: var(--accent-strong);
-  color: #fff;
+  color: var(--accent-fg, #ffffff);
 }
 
 /* 1. Glossary Encyclopedia */
